@@ -83,7 +83,7 @@ const faqCategories = [
       {
         id: "pakete-vertrag",
         q: "Wie bin ich vertraglich gebunden?",
-        a: "Du schließt mit mir einen schriftlichen Vertrag über das gewählte Paket ab – mit einer festen Laufzeit (3, 6 oder 12 Monate). Es gibt kein Abo und nichts, was sich automatisch verlängert. Eine ordentliche Kündigung mitten in der Laufzeit ist nicht vorgesehen, eine außerordentliche aus wichtigem Grund (z. B. längere Erkrankung) ist beidseitig möglich. Sessions, die am Ende der Laufzeit übrig sind, verfallen nicht – sie werden als Gutschrift auf ein Folgepaket angerechnet, 12 Monate gültig.",
+        a: "Du schließt mit mir einen schriftlichen Vertrag über das gewählte Paket ab – mit einer festen Laufzeit (3, 6 oder 12 Monate). Es gibt kein Abo und nichts, was sich automatisch verlängert. Eine ordentliche Kündigung mitten in der Laufzeit ist nicht vorgesehen, eine außerordentliche aus wichtigem Grund (z. B. ärztlich attestierte, dauerhafte Trainingsunfähigkeit) ist beidseitig möglich. Bist du ärztlich attestiert mindestens zwei Wochen krank, pausiert die Laufzeit für diese Zeit. Sessions, die am Ende der Laufzeit übrig sind, verfallen nicht – sie werden als Gutschrift auf ein Folgepaket angerechnet, 12 Monate gültig.",
       },
       {
         id: "pakete-einzeleinheiten",
