@@ -113,12 +113,12 @@ const faqCategories = [
       {
         id: "jakob-neu",
         q: "Du bist neu als Personal Trainer – warum sollte ich gerade dir vertrauen?",
-        a: "Das ist eine faire Frage. Ich fange als Personal Trainer neu an – und das sage ich offen. Was ich mitbringe: 20 Jahre eigene Trainingserfahrung, eine fundierte Ausbildung (Trainer B-Lizenz, Personal-Trainer-Lizenz, Functional-Trainer-Lizenz) und echte Motivation, dir zu helfen. Weil ich noch am Anfang stehe, bekommst du etwas, was nicht alle etablierten Trainer bieten: volle Aufmerksamkeit, maximales Engagement und faire Einstiegspreise.",
+        a: "Das ist eine faire Frage. Ich fange als Personal Trainer neu an – und das sage ich offen. Was ich mitbringe: 20 Jahre eigene Trainingserfahrung, eine fundierte Ausbildung (Trainer B-Lizenz, Personal-Trainer-Lizenz, Functional-Trainer-Lizenz, Rückenkursleiter-Lizenz) und echte Motivation, dir zu helfen. Weil ich noch am Anfang stehe, bekommst du etwas, was nicht alle etablierten Trainer bieten: volle Aufmerksamkeit, maximales Engagement und faire Einstiegspreise.",
       },
       {
         id: "jakob-qualifikationen",
         q: "Welche Qualifikationen hast du?",
-        a: "Ich halte eine Trainer B-Lizenz, eine Personal-Trainer-Lizenz und eine Functional-Trainer-Lizenz und meine Erfahrung als Coach für Gruppensportkurse. Dazu kommen 20 Jahre eigene Sport- und Trainingserfahrung mit allen Hochs und Tiefs, die dazugehören. Ich weiß, wie es sich anfühlt, keine Lust zu haben. Und ich weiß, was einen trotzdem weitertreibt.",
+        a: "Ich halte eine Trainer B-Lizenz, eine Personal-Trainer-Lizenz, eine Functional-Trainer-Lizenz und eine Rückenkursleiter-Lizenz sowie meine Erfahrung als Coach für Gruppensportkurse. Dazu kommen 20 Jahre eigene Sport- und Trainingserfahrung mit allen Hochs und Tiefs, die dazugehören. Ich weiß, wie es sich anfühlt, keine Lust zu haben. Und ich weiß, was einen trotzdem weitertreibt.",
       },
       {
         id: "jakob-unterschied",
