@@ -196,7 +196,7 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
                 <p className="text-sm text-muted-foreground mb-1">Einzelstunde · Technik-Hilfe ohne Bindung</p>
                 <h3 className="text-2xl font-semibold mb-4">Erst mal eine Stunde.</h3>
                 <p className="text-muted-foreground leading-relaxed">
-                  Du willst wissen, ob deine Kniebeuge sitzt, wie du am Kabelzug richtig ruderst oder wo du im Gym überhaupt anfangen sollst? Dann buch eine Einzelstunde. Wir arbeiten 60 Minuten an den Übungen, die dir wichtig sind. Ohne Paket, ohne Laufzeit, ohne Verkaufsgespräch.
+                  Du willst wissen, ob deine Kniebeuge sitzt, wie du am Kabelzug richtig ruderst oder wo du im Gym überhaupt anfangen sollst? Dann frag eine Einzelstunde an. Wir arbeiten 60 Minuten an den Übungen, die dir wichtig sind. Ohne Paket, ohne Laufzeit, ohne Verkaufsgespräch.
                 </p>
                 <p className="text-sm mt-4 font-medium" style={{ color: "#1B3A5C" }}>
                   Wenn du danach mehr willst, rechne ich dir die Stunde innerhalb von 30 Tagen auf ein Paket an.
