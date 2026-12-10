@@ -111,7 +111,20 @@ const Gallery = () => {
     }
   }, [expanded]);
 
+  // Schutz vor „Geister-Klicks": Auf Touch-Geräten kann derselbe Tipp, der die
+  // Lightbox öffnet, kurz danach noch einmal auf dem dunklen Hintergrund landen
+  // und sie sofort wieder schließen. Klicks in den ersten 350 ms nach dem
+  // Öffnen schließen deshalb nicht.
+  const openedAt = useRef(0);
+  const openImage = (index: number) => {
+    openedAt.current = Date.now();
+    setOpenIndex(index);
+  };
   const close = useCallback(() => setOpenIndex(null), []);
+  const closeFromBackdrop = useCallback(() => {
+    if (Date.now() - openedAt.current < 350) return;
+    setOpenIndex(null);
+  }, []);
   const showPrev = useCallback(
     () =>
       setOpenIndex((prev) =>
@@ -141,31 +154,39 @@ const Gallery = () => {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [openIndex, close, showPrev, showNext]);
 
-  // iOS-feste Scroll-Sperre: nur beim Öffnen/Schließen (nicht beim Blättern).
-  // Ein reines overflow:hidden auf dem Body springt auf iOS Safari an den
-  // Seitenanfang; position:fixed mit gemerkter Position hält sie stabil.
+  // Scroll-Sperre ohne Eingriff in die Seite: Solange die Lightbox offen ist,
+  // werden nur die Scroll-Gesten selbst abgefangen (Wischen, Mausrad, Tasten).
+  // Body, Scrollposition und Seitenbreite bleiben unangetastet. Die frühere
+  // Variante (body position:fixed + Zurückspringen beim Schließen) setzte die
+  // Scrollposition kurz auf 0 und veränderte die Viewport-Höhe. Auf dem iPhone
+  // klappt dabei die Adressleiste wieder aus, und das Bild rutscht beim Öffnen
+  // sichtbar nach oben. Pinch-Zoom mit zwei Fingern bleibt erlaubt.
+  const dialogRef = useRef<HTMLDivElement>(null);
   const isOpen = openIndex !== null;
   useEffect(() => {
     if (!isOpen) return;
-    const scrollY = window.scrollY;
-    const body = document.body;
-    const prev = {
-      position: body.style.position, top: body.style.top, left: body.style.left,
-      right: body.style.right, width: body.style.width, overflow: body.style.overflow,
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    const isZoomed = () => (window.visualViewport?.scale ?? 1) > 1.01;
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length === 1 && !isZoomed()) e.preventDefault();
     };
-    body.style.position = "fixed";
-    body.style.top = `-${scrollY}px`;
-    body.style.left = "0";
-    body.style.right = "0";
-    body.style.width = "100%";
-    body.style.overflow = "hidden";
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey) e.preventDefault(); // Strg+Rad = Browser-Zoom, nicht blockieren
+    };
+    const scrollKeys = new Set([" ", "PageUp", "PageDown", "Home", "End", "ArrowUp", "ArrowDown"]);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (scrollKeys.has(e.key)) e.preventDefault();
+    };
+
+    dialog.addEventListener("touchmove", onTouchMove, { passive: false });
+    dialog.addEventListener("wheel", onWheel, { passive: false });
+    document.addEventListener("keydown", onKeyDown);
     return () => {
-      Object.assign(body.style, prev);
-      const html = document.documentElement;
-      const sb = html.style.scrollBehavior;
-      html.style.scrollBehavior = "auto"; // globales scroll-behavior:smooth kurz aus,
-      window.scrollTo(0, scrollY);        // damit die Rückkehr nicht animiert/„rauscht"
-      html.style.scrollBehavior = sb;
+      dialog.removeEventListener("touchmove", onTouchMove);
+      dialog.removeEventListener("wheel", onWheel);
+      document.removeEventListener("keydown", onKeyDown);
     };
   }, [isOpen]);
 
@@ -198,7 +219,7 @@ const Gallery = () => {
             <button
               key={image.src}
               type="button"
-              onClick={() => setOpenIndex(index)}
+              onClick={() => openImage(index)}
               aria-label={`${image.alt} – vergrößern`}
               className={`group ${
                 expanded ? "block" : teaserClass(index)
@@ -238,11 +259,12 @@ const Gallery = () => {
       {/* Lightbox */}
       {activeImage && (
         <div
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-label={activeImage.alt}
-          onClick={close}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-[#0F1A2E]/92 p-4 md:p-8 animate-in fade-in duration-300"
+          onClick={closeFromBackdrop}
+          className="fixed inset-0 z-[60] flex items-center justify-center overscroll-contain bg-[#0F1A2E]/[0.92] p-4 md:p-8 animate-in fade-in duration-300"
         >
           {/* Schließen */}
           <button
@@ -284,6 +306,9 @@ const Gallery = () => {
             src={activeImage.src}
             alt={activeImage.alt}
             onClick={(e) => e.stopPropagation()}
+            // dvh = sichtbare Höhe inkl. ein-/ausgeklappter Browserleiste (Handy);
+            // ältere Browser ignorieren den Wert und nutzen die vh-Klasse.
+            style={{ maxHeight: "88dvh" }}
             className="max-h-[88vh] max-w-[92vw] w-auto h-auto rounded-xl md:rounded-2xl object-contain animate-in zoom-in-95 duration-300"
           />
         </div>
