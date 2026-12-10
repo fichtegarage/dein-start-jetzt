@@ -193,8 +193,8 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
               style={{ boxShadow: "0 1px 3px 0 hsl(216 51% 12% / 0.06)" }}
             >
               <div>
-                <p className="text-sm text-muted-foreground mb-1">Einzelstunde · Technik-Hilfe ohne Bindung</p>
-                <h3 className="text-2xl font-semibold mb-4">Erst mal eine Stunde.</h3>
+                <p className="text-sm text-muted-foreground mb-1">Einzelstunde · Technik-Hilfe ohne Paket</p>
+                <h3 className="text-2xl font-semibold mb-4">Erst mal eine Stunde</h3>
                 <p className="text-muted-foreground leading-relaxed">
                   Du willst wissen, ob deine Kniebeuge sitzt, wie du am Kabelzug richtig ruderst oder wo du im Gym überhaupt anfangen sollst? Dann frag eine Einzelstunde an. Wir arbeiten 60 Minuten an den Übungen, die dir wichtig sind. Ohne Paket, ohne Laufzeit, ohne Verkaufsgespräch.
                 </p>
