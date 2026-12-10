@@ -88,7 +88,7 @@ const faqCategories = [
       {
         id: "pakete-einzeleinheiten",
         q: "Kann ich auch Einzeleinheiten buchen?",
-        a: "Aktuell arbeite ich ausschließlich mit Paketen. Der Grund: nachhaltige Ergebnisse entstehen nicht in einer Einheit – Pakete geben mir die Möglichkeit, dich wirklich zu begleiten.",
+        a: "Ja. Eine Einzelstunde kostet 99 € und dauert 60 Minuten. Wir arbeiten an den Übungen, bei denen du Hilfe willst. Ohne Assessment und ohne Trainingsplan, dafür ohne Bindung. Wenn du langfristig dranbleiben willst, sind die Pakete günstiger pro Stunde und enthalten Assessment und App-Plan.",
       },
       {
         id: "pakete-bezahlung",

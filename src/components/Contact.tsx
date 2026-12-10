@@ -7,6 +7,17 @@ import { useToast } from "@/hooks/use-toast";
 import { z } from "zod";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { supabase } from "@/integrations/supabase/client";
+import { Checkbox } from "@/components/ui/checkbox";
+import { BEDINGUNGEN_EINZELSTUNDE_FASSUNG } from "@/pages/EinzelstundeBedingungen";
+
+// Einzelstunde (10.12.2026): gleiches Formular, gleiche Felder, gleiche
+// Serverfunktion. Anfrageart und Häkchen-Bestätigung landen nur als Text in der
+// Nachricht (keine neuen Datenfelder, keine DSE-Änderung). Häkchen-Wortlaut aus
+// Verträge-Entwurf Einzelstunde-Bedingungen v1.0, Abschnitt 3.
+type Anfrageart = "allgemein" | "einzelstunde";
+const EINZELSTUNDE_KOPF = "Anfrage: Einzelstunde";
+const EINZELSTUNDE_FUSS = `Bedingungen für die Einzelstunde (Fassung ${BEDINGUNGEN_EINZELSTUNDE_FASSUNG}) per Häkchen bestätigt.`;
+const MAX_NACHRICHT = 1000 - EINZELSTUNDE_KOPF.length - EINZELSTUNDE_FUSS.length - 4;
 
 const contactSchema = z.object({
   name: z.string().trim().min(2, "Bitte gib deinen Namen ein").max(100, "Name ist zu lang"),
@@ -20,6 +31,9 @@ const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const defaultMessage = "Hallo Jakob, ich möchte stärker werden und freue mich, wenn du mich kontaktierst";
+  const einzelstundeMessage = "Hallo Jakob, ich möchte eine Einzelstunde reservieren.\nWunschtermine: \nDaran möchte ich arbeiten: ";
+  const [anfrageart, setAnfrageart] = useState<Anfrageart>("allgemein");
+  const [bedingungenOk, setBedingungenOk] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -30,6 +44,10 @@ const Contact = () => {
   useEffect(() => {
     const handlePrefill = (e: Event) => {
       const detail = (e as CustomEvent).detail;
+      if (detail?.mode === "einzelstunde") {
+        wechsleAnfrageart("einzelstunde");
+        return;
+      }
       if (detail?.message) {
         setFormData((prev) => ({ ...prev, message: detail.message }));
       }
@@ -37,6 +55,17 @@ const Contact = () => {
     window.addEventListener("prefill-contact", handlePrefill);
     return () => window.removeEventListener("prefill-contact", handlePrefill);
   }, []);
+
+  const wechsleAnfrageart = (art: Anfrageart) => {
+    setAnfrageart(art);
+    setBedingungenOk(false);
+    setErrors({});
+    setFormData((prev) => {
+      const unveraendert = prev.message === defaultMessage || prev.message === einzelstundeMessage || prev.message.trim() === "";
+      if (!unveraendert) return prev;
+      return { ...prev, message: art === "einzelstunde" ? einzelstundeMessage : defaultMessage };
+    });
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -62,6 +91,20 @@ const Contact = () => {
       return;
     }
 
+    const istEinzelstunde = anfrageart === "einzelstunde";
+    if (istEinzelstunde) {
+      const fieldErrors: Record<string, string> = {};
+      if (!bedingungenOk) fieldErrors.bedingungen = "Bitte bestätige die Bedingungen für die Einzelstunde";
+      if (result.data.message.length > MAX_NACHRICHT) fieldErrors.message = "Nachricht ist zu lang";
+      if (Object.keys(fieldErrors).length > 0) {
+        setErrors(fieldErrors);
+        return;
+      }
+    }
+    const nachricht = istEinzelstunde
+      ? `${EINZELSTUNDE_KOPF}\n\n${result.data.message}\n\n${EINZELSTUNDE_FUSS}`
+      : result.data.message;
+
     setIsSubmitting(true);
 
     try {
@@ -69,7 +112,7 @@ const Contact = () => {
         body: {
           name: result.data.name,
           email: result.data.email,
-          message: result.data.message,
+          message: nachricht,
         },
       });
 
@@ -84,6 +127,8 @@ const Contact = () => {
 
       setTimeout(() => {
         setFormData({ name: "", email: "", message: defaultMessage });
+        setAnfrageart("allgemein");
+        setBedingungenOk(false);
         setIsSubmitted(false);
       }, 3000);
     } catch (err) {
@@ -124,6 +169,33 @@ const Contact = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
+                <fieldset>
+                  <legend className="block text-sm font-medium mb-2">Worum geht es?</legend>
+                  <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-secondary">
+                    {([
+                      ["allgemein", "Allgemein"],
+                      ["einzelstunde", "Einzelstunde"],
+                    ] as const).map(([art, label]) => (
+                      <button
+                        key={art}
+                        type="button"
+                        aria-pressed={anfrageart === art}
+                        onClick={() => wechsleAnfrageart(art)}
+                        className={`h-10 rounded-lg text-sm transition-colors ${
+                          anfrageart === art ? "bg-card font-medium shadow-sm" : "text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+                  {anfrageart === "einzelstunde" && (
+                    <p className="text-sm text-muted-foreground mt-2">
+                      Deine Anfrage ist unverbindlich. Ich schreibe dir einen freien Termin und halte ihn für dich frei.
+                    </p>
+                  )}
+                </fieldset>
+
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium mb-2">
                     Name
@@ -175,14 +247,60 @@ const Contact = () => {
                   {errors.message && (
                     <p className="text-sm text-destructive mt-1.5">{errors.message}</p>
                   )}
+                  {anfrageart === "einzelstunde" && (
+                    <p className="text-sm text-muted-foreground mt-1.5">
+                      Bitte schreib hier keine Angaben zu deiner Gesundheit. Die besprechen wir vor Ort.
+                    </p>
+                  )}
                 </div>
+
+                {anfrageart === "einzelstunde" && (
+                  <div>
+                    <div className="flex items-start gap-3">
+                      <Checkbox
+                        id="bedingungen"
+                        checked={bedingungenOk}
+                        onCheckedChange={(v) => {
+                          setBedingungenOk(v === true);
+                          if (errors.bedingungen) setErrors((prev) => ({ ...prev, bedingungen: "" }));
+                        }}
+                        aria-invalid={!!errors.bedingungen}
+                        className={`mt-0.5 ${errors.bedingungen ? "ring-2 ring-destructive" : ""}`}
+                      />
+                      <label htmlFor="bedingungen" className="text-sm leading-relaxed">
+                        Ich habe die{" "}
+                        <a
+                          href="/einzelstunde-bedingungen"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline underline-offset-4"
+                        >
+                          Bedingungen für die Einzelstunde
+                        </a>{" "}
+                        gelesen und bin einverstanden. Ich kenne die{" "}
+                        <a
+                          href="/einzelstunde-bedingungen#gesundheitsfragen"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline underline-offset-4"
+                        >
+                          Gesundheitsfragen
+                        </a>{" "}
+                        und sage dir vor der Stunde Bescheid, falls eine davon auf mich zutrifft.
+                      </label>
+                    </div>
+                    {errors.bedingungen && (
+                      <p className="text-sm text-destructive mt-1.5">{errors.bedingungen}</p>
+                    )}
+                  </div>
+                )}
 
                 <Button type="submit" className="w-full h-12 rounded-full text-[15px] font-medium" disabled={isSubmitting}>
                   {isSubmitting ? (
                     "Wird gesendet..."
                   ) : (
                     <>
-                      Nachricht senden
+                      {anfrageart === "einzelstunde" ? "Einzelstunde anfragen" : "Nachricht senden"}
                       <Send className="ml-2 w-4 h-4" />
                     </>
                   )}

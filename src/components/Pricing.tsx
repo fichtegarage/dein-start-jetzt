@@ -7,8 +7,11 @@
 // (src=website, neuer Tab, Label "Erstgespräch buchen", paket=<slug> zur Lead-Zuordnung).
 // Wird ctaHref gesetzt (/start), wird der Button stattdessen ein Link zu dieser
 // Adresse. Label, Ziel und Verhalten bleiben; Umbruch erlaubt, ab lg einzeilig.
+// Einzelstunde (10.12.2026): eigener Block unter den Paketen, keine vierte
+// Paketkarte. Nur auf der Hauptseite (nicht compact), Button führt ins
+// Kontaktformular (#kontakt) und schaltet dort die Einzelstunden-Anfrage ein.
 
-import { Check } from "lucide-react";
+import { Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { BUCHUNG_URL_WEBSITE } from "@/lib/booking";
@@ -18,6 +21,11 @@ interface PricingProps {
   ctaHref?: string;
   ctaTarget?: "_self" | "_blank";
 }
+
+const openEinzelstundeAnfrage = () => {
+  window.dispatchEvent(new CustomEvent("prefill-contact", { detail: { mode: "einzelstunde" } }));
+  document.getElementById("kontakt")?.scrollIntoView({ behavior: "smooth" });
+};
 
 const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps) => {
   const { ref, isVisible } = useScrollAnimation();
@@ -171,6 +179,50 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
             </div>
           ))}
         </div>
+
+        {/* ── Einzelstunde ── */}
+        {!compact && (
+          <div className="max-w-5xl mx-auto mt-14 md:mt-16">
+            <p className="text-center text-muted-foreground mb-6 max-w-2xl mx-auto text-balance">
+              Du willst richtig starten? Dann ist ein Paket dein Weg, mit kostenlosem Erstgespräch.
+              Du willst erst mal Hilfe bei ein paar Übungen? Dann ist die Einzelstunde dein Weg.
+            </p>
+            <div
+              id="einzelstunde"
+              className="bg-card rounded-2xl p-8 md:p-10 border border-border grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-center"
+              style={{ boxShadow: "0 1px 3px 0 hsl(216 51% 12% / 0.06)" }}
+            >
+              <div>
+                <p className="text-sm text-muted-foreground mb-1">Einzelstunde · Technik-Hilfe ohne Bindung</p>
+                <h3 className="text-2xl font-semibold mb-4">Erst mal eine Stunde.</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Du willst wissen, ob deine Kniebeuge sitzt, wie du am Kabelzug richtig ruderst oder wo du im Gym überhaupt anfangen sollst? Dann buch eine Einzelstunde. Wir arbeiten 60 Minuten an den Übungen, die dir wichtig sind. Ohne Paket, ohne Laufzeit, ohne Verkaufsgespräch.
+                </p>
+                <p className="text-sm mt-4 font-medium" style={{ color: "#1B3A5C" }}>
+                  Wenn du danach mehr willst, rechne ich dir die Stunde innerhalb von 30 Tagen auf ein Paket an.
+                </p>
+              </div>
+              <div className="md:text-right md:min-w-[220px]">
+                <span className="text-4xl font-semibold">99€</span>
+                <p className="text-sm text-muted-foreground mt-1 mb-6">
+                  60 Minuten · im JohnReed Augsburg
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full h-auto min-h-10 px-4 whitespace-normal text-center"
+                  onClick={openEinzelstundeAnfrage}
+                >
+                  Einzelstunde anfragen
+                  <ArrowRight className="ml-2 w-4 h-4" strokeWidth={1.5} />
+                </Button>
+                <p className="text-[11px] text-muted-foreground text-center mt-3 text-balance">
+                  Unverbindliche Anfrage. Bezahlung nach der Stunde.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

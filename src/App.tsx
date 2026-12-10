@@ -9,6 +9,7 @@ import Index from "./pages/Index";
 import Start from "./pages/Start";
 import Impressum from "./pages/Impressum";
 import Datenschutz from "./pages/Datenschutz";
+import EinzelstundeBedingungen from "./pages/EinzelstundeBedingungen";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -26,6 +27,7 @@ const App = () => (
             <Route path="/start" element={<Start />} />
             <Route path="/impressum" element={<Impressum />} />
             <Route path="/datenschutz" element={<Datenschutz />} />
+            <Route path="/einzelstunde-bedingungen" element={<EinzelstundeBedingungen />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
