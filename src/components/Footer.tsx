@@ -9,12 +9,15 @@ const Footer = () => {
             © {currentYear} Jakob Neumann Training. Alle Rechte vorbehalten.
           </p>
           
-          <div className="flex gap-8">
+          <div className="flex flex-wrap justify-center gap-x-8 gap-y-2">
             <a href="/impressum" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Impressum
             </a>
             <a href="/datenschutz" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               Datenschutz
+            </a>
+            <a href="/einzelstunde-bedingungen" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
+              Bedingungen Einzelstunde
             </a>
           </div>
         </div>
