@@ -21,7 +21,7 @@ const Datenschutz = () => {
       <main className="container py-16 max-w-2xl">
         <h1 className="text-3xl font-bold mb-4">Datenschutzerklärung</h1>
         <p className="text-sm text-muted-foreground mb-10">
-          Website jakob-neumann.net · Stand: 13. Dezember 2026 · Version 5
+          Website jakob-neumann.net · Stand: 13. Dezember 2026 · Version 6
         </p>
 
         <section className="space-y-10 text-foreground leading-relaxed">
@@ -75,6 +75,14 @@ const Datenschutz = () => {
             <p className="mt-2">Deine Daten werden ohne deine Einwilligung nicht zu anderen Zwecken weitergegeben. Sie werden gelöscht, sobald deine Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen, spätestens jedoch 6 Monate nach dem letzten Kontakt. Nach Ablauf dieser Frist werden die gespeicherten Anfragen automatisch gelöscht. Entsteht aus deiner Anfrage ein Geschäftsvorgang, gelten die gesetzlichen steuer- und handelsrechtlichen Aufbewahrungsfristen.</p>
           </div>
 
+          <div id="whatsapp" className="scroll-mt-6">
+            <h2 className="text-lg font-semibold mb-2">4a. Kontakt per WhatsApp</h2>
+            <p>Auf dieser Website gibt es einen Knopf, mit dem du mir per WhatsApp schreiben kannst. Der Knopf ist ein einfacher Link. Es ist kein Skript und kein Inhalt von WhatsApp oder Meta in diese Website eingebunden. Solange du den Knopf nicht antippst, werden keine Daten an WhatsApp übertragen.</p>
+            <p className="mt-2">Erst wenn du den Knopf antippst, wirst du zu WhatsApp weitergeleitet (wa.me). Ab dann verarbeitet die <strong>WhatsApp Ireland Limited</strong> (Merrion Road, Dublin 4, D04 X2K5, Irland), ein Unternehmen der Meta-Gruppe, deine Daten in eigener Verantwortung, insbesondere deine IP-Adresse, Geräteinformationen und, wenn du mir schreibst, deine Telefonnummer, deinen Profilnamen sowie Zeitpunkt und Inhalt deiner Nachrichten. Die Nachrichteninhalte sind nach Angaben von WhatsApp Ende-zu-Ende-verschlüsselt. Welche Daten WhatsApp verarbeitet und zu welchen Zwecken, erfährst du in der Datenschutzrichtlinie von WhatsApp (<a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener noreferrer" className="underline">whatsapp.com/legal/privacy-policy-eea</a>).</p>
+            <p className="mt-2">Wenn du mir per WhatsApp schreibst, verarbeite ich deine Telefonnummer, deinen Namen und den Inhalt deiner Nachrichten, um deine Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern deine Anfrage auf eine mögliche Zusammenarbeit oder Vertragsanbahnung abzielt, im Übrigen Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Kommunikation über den von dir gewählten Kanal). Ich lösche den Chatverlauf, sobald deine Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen, spätestens 6 Monate nach dem letzten Kontakt, sofern daraus keine Zusammenarbeit entsteht.</p>
+            <p className="mt-2">Dabei kann es zu einer Übermittlung von Daten in die USA an die WhatsApp LLC bzw. die Meta Platforms, Inc. kommen (siehe Ziffer 9). Die Nutzung von WhatsApp ist freiwillig. Du kannst mich jederzeit auch über das Kontaktformular, per E-Mail oder telefonisch erreichen.</p>
+          </div>
+
           <div>
             <h2 className="text-lg font-semibold mb-2">5. Veröffentlichung von Kundinnen- und Kunden-Stimmen (Testimonials)</h2>
             <p>Auf dieser Website veröffentliche ich vereinzelt Stimmen von Kundinnen und Kunden (Testimonials), um Interessierten einen Eindruck von der Zusammenarbeit zu geben und Trainingsergebnisse darzustellen. Dabei werden je nach Person folgende Daten veröffentlicht: Vorname, Alter, das Zitat beziehungsweise der Erfahrungsbericht sowie gegebenenfalls ein Foto.</p>
@@ -108,8 +116,8 @@ const Datenschutz = () => {
 
           <div>
             <h2 className="text-lg font-semibold mb-2">9. Datenübermittlung in Drittländer (USA)</h2>
-            <p>Bei der Nutzung von Vercel (Hosting), Resend (E-Mail-Versand) und Cloudflare (DNS und E-Mail-Routing) kann es zu einer Verarbeitung personenbezogener Daten in den USA kommen.</p>
-            <p className="mt-2">Für die USA besteht seit dem 10. Juli 2023 ein Angemessenheitsbeschluss der Europäischen Kommission auf Grundlage des EU-US Data Privacy Framework (DPF). Vercel, Resend und Cloudflare sind unter dem EU-US Data Privacy Framework zertifiziert. Die Übermittlung erfolgt daher auf Grundlage von Art. 45 Abs. 1 DSGVO in Verbindung mit dem Angemessenheitsbeschluss; ein angemessenes Datenschutzniveau gilt damit als gewährleistet.</p>
+            <p>Bei der Nutzung von Vercel (Hosting), Resend (E-Mail-Versand) und Cloudflare (DNS und E-Mail-Routing) sowie, wenn du mich per WhatsApp kontaktierst, von WhatsApp (siehe Ziffer 4a) kann es zu einer Verarbeitung personenbezogener Daten in den USA kommen.</p>
+            <p className="mt-2">Für die USA besteht seit dem 10. Juli 2023 ein Angemessenheitsbeschluss der Europäischen Kommission auf Grundlage des EU-US Data Privacy Framework (DPF). Vercel, Resend und Cloudflare sowie WhatsApp LLC und Meta Platforms, Inc. sind unter dem EU-US Data Privacy Framework zertifiziert. Die Übermittlung erfolgt daher auf Grundlage von Art. 45 Abs. 1 DSGVO in Verbindung mit dem Angemessenheitsbeschluss; ein angemessenes Datenschutzniveau gilt damit als gewährleistet.</p>
           </div>
 
           <div>
