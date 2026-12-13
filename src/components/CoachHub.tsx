@@ -46,7 +46,7 @@ const CoachHub = () => {
         <div className="max-w-5xl mx-auto">
           <div className="text-center mb-12 md:mb-14">
             <p className="text-[13px] font-medium tracking-[0.06em] uppercase mb-3" style={{ color: "#3A4459" }}>
-              Coach Hub · mein USP
+              Coach Hub · meine eigene App
             </p>
             <h2 className="text-3xl md:text-4xl lg:text-[2.75rem] font-semibold mb-5">
               Du trainierst nicht nur, wenn ich da bin.
@@ -60,7 +60,7 @@ const CoachHub = () => {
             {features.map((feature) => (
               <div
                 key={feature.title}
-                className="flex gap-4 p-5 rounded-xl card-hover cursor-default"
+                className="flex gap-4 p-3 md:p-5 rounded-xl card-hover cursor-default"
               >
                 {/* Icon-Container: Nachtblau-Hintergrund statt trust-badge */}
                 <div
@@ -79,12 +79,6 @@ const CoachHub = () => {
                 </div>
               </div>
             ))}
-          </div>
-
-          <div className="mt-12 md:mt-14 p-8 md:p-10 bg-card rounded-3xl border border-border">
-            <blockquote className="text-xl md:text-2xl font-medium leading-relaxed text-center max-w-2xl mx-auto">
-              „Trainieren passiert nicht nur in den 60 Minuten, in denen ich neben dir stehe. Es passiert auch und besonders dazwischen. Und genau dort begleitet dich die App."
-            </blockquote>
           </div>
         </div>
       </div>

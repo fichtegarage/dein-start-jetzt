@@ -2,12 +2,12 @@
 // Eigener, schlanker Hero für Google-Ads-Landing /start.
 // Bewusst NICHT Hero.tsx wiederverwendet — Copy dort ist auf die Hauptseite
 // gemünzt und Hero.tsx scrollt intern zu #kontakt/#zielgruppe (auf /start nicht vorhanden).
-// Bild: gleiches Foto wie auf der Startseite (jakob-foto.jpg) — Platzhalterbild ersetzt.
+// Bild: gleiches Foto wie auf der Startseite (jakob-foto.webp) — Platzhalterbild ersetzt.
 // Ein Satz, eine Headline, EIN CTA + Erwartungs-Mikrocopy direkt am Button.
 
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import jakobFoto from "@/assets/jakob-foto.jpg";
+import jakobFoto from "@/assets/jakob-foto.webp";
 
 interface StartHeroProps {
   ctaHref: string;
@@ -71,8 +71,8 @@ const StartHero = ({ ctaHref, ctaLabel, ctaTarget = "_self" }: StartHeroProps) =
               src={jakobFoto}
               alt="Jakob Neumann, Personal Trainer in Augsburg"
               className="w-full max-w-md rounded-2xl object-cover"
-              width={1440}
-              height={1920}
+              width={960}
+              height={1280}
               loading="eager"
               fetchPriority="high"
             />
