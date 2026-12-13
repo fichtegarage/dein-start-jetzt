@@ -21,7 +21,7 @@ const Datenschutz = () => {
       <main className="container py-16 max-w-2xl">
         <h1 className="text-3xl font-bold mb-4">Datenschutzerklärung</h1>
         <p className="text-sm text-muted-foreground mb-10">
-          Website jakob-neumann.net · Stand: 11. Juni 2026 · Version 4
+          Website jakob-neumann.net · Stand: 13. Dezember 2026 · Version 5
         </p>
 
         <section className="space-y-10 text-foreground leading-relaxed">
@@ -70,9 +70,9 @@ const Datenschutz = () => {
               <li>Datum und Uhrzeit des Absendens</li>
             </ul>
             <p className="mt-2">Diese Daten werden ausschließlich verwendet, um deine Anfrage zu bearbeiten und zu beantworten.</p>
-            <p className="mt-2"><strong>Speicherung und Versand:</strong> Die über das Formular übermittelten Daten werden in einer Datenbank gespeichert (Anbieter: Supabase, siehe Ziffer 8) und zusätzlich zur Benachrichtigung als E-Mail an mich versandt. Der Versand der Benachrichtigung erfolgt über den Dienstleister Resend; der Empfang in meinem Postfach unter der Domain jakob-neumann.net läuft über das E-Mail-Routing von Cloudflare (beide siehe Ziffer 8). Dabei erfolgt eine Übermittlung in die USA (siehe Ziffer 9).</p>
+            <p className="mt-2"><strong>Speicherung und Versand:</strong> Die über das Formular übermittelten Daten werden von einer Serverfunktion bei Vercel in der Region Frankfurt am Main entgegengenommen, in einer Datenbank gespeichert (Anbieter: Supabase, Region Frankfurt am Main, siehe Ziffer 8) und zusätzlich zur Benachrichtigung als E-Mail an mich versandt. Der Versand der Benachrichtigung erfolgt über den Dienstleister Resend; der Empfang in meinem Postfach unter der Domain jakob-neumann.net läuft über das E-Mail-Routing von Cloudflare (beide siehe Ziffer 8). Dabei erfolgt eine Übermittlung in die USA (siehe Ziffer 9).</p>
             <p className="mt-2">Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern deine Anfrage auf eine mögliche Zusammenarbeit oder Vertragsanbahnung abzielt, im Übrigen Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Bearbeitung von Anfragen).</p>
-            <p className="mt-2">Deine Daten werden ohne deine Einwilligung nicht zu anderen Zwecken weitergegeben. Sie werden gelöscht, sobald deine Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen, spätestens jedoch 6 Monate nach dem letzten Kontakt. Entsteht aus deiner Anfrage ein Geschäftsvorgang, gelten die gesetzlichen steuer- und handelsrechtlichen Aufbewahrungsfristen.</p>
+            <p className="mt-2">Deine Daten werden ohne deine Einwilligung nicht zu anderen Zwecken weitergegeben. Sie werden gelöscht, sobald deine Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen, spätestens jedoch 6 Monate nach dem letzten Kontakt. Nach Ablauf dieser Frist werden die gespeicherten Anfragen automatisch gelöscht. Entsteht aus deiner Anfrage ein Geschäftsvorgang, gelten die gesetzlichen steuer- und handelsrechtlichen Aufbewahrungsfristen.</p>
           </div>
 
           <div>
@@ -87,6 +87,7 @@ const Datenschutz = () => {
             <h2 className="text-lg font-semibold mb-2">6. Keine Terminbuchung auf dieser Website – Hinweis zur App „Coach Hub"</h2>
             <p>Auf dieser Website findet <strong>keine Terminbuchung</strong> statt, und es ist <strong>kein externes Buchungstool</strong> eingebunden. Beratungsgespräche und Training werden über die separate App „Coach Hub" unter <strong>buchung.jakob-neumann.net</strong> organisiert. Diese Website verlinkt lediglich dorthin.</p>
             <p className="mt-2">„Coach Hub" ist eine eigenständige Anwendung mit einer <strong>eigenen Datenschutzerklärung</strong> (<a href="https://buchung.jakob-neumann.net/datenschutz" target="_blank" rel="noopener noreferrer" className="underline">Datenschutzerklärung Coach Hub</a>); ihre Datenverarbeitung ist nicht Gegenstand dieser Erklärung. Sobald du dem Link folgst, verlässt du diese Website.</p>
+            <p className="mt-2">Anfragen über das Kontaktformular dieser Website werden technisch über dieselbe Infrastruktur verarbeitet wie „Coach Hub“, aber getrennt von den Daten der App gespeichert. Für diese Anfragen gilt ausschließlich diese Datenschutzerklärung (siehe Ziffer 4).</p>
           </div>
 
           <div>
@@ -98,8 +99,8 @@ const Datenschutz = () => {
             <h2 className="text-lg font-semibold mb-2">8. Hosting und eingesetzte Dienstleister (Auftragsverarbeiter)</h2>
             <p>Zum Betrieb dieser Website setze ich folgende Dienstleister ein, mit denen jeweils ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO besteht:</p>
             <ul className="list-disc pl-6 mt-4 space-y-3">
-              <li><strong>Vercel Inc.</strong> (340 S Lemon Ave #4133, Walnut, CA 91789, USA) – Hosting und Auslieferung der Website. Inhalte werden zur Beschleunigung über ein Content-Delivery-Netzwerk mit europäischen Edge-Standorten ausgeliefert; Vercel ist ein US-Unternehmen (siehe Ziffer 9).</li>
-              <li><strong>Supabase</strong> (Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapur 049513) – Datenbank für die Speicherung von Kontaktformular-Anfragen. Die Daten werden in der EU-Region eu-west-1 (Irland) gehostet; die Verarbeitung der Formulardaten findet damit innerhalb der EU statt. Es handelt sich um ein von der App „Coach Hub" getrenntes Projekt.</li>
+              <li><strong>Vercel Inc.</strong> (340 S Lemon Ave #4133, Walnut, CA 91789, USA) – Hosting und Auslieferung der Website sowie Entgegennahme der Kontaktformular-Daten über eine Serverfunktion in der Region Frankfurt am Main. Inhalte werden zur Beschleunigung über ein Content-Delivery-Netzwerk mit europäischen Edge-Standorten ausgeliefert; Vercel ist ein US-Unternehmen (siehe Ziffer 9).</li>
+              <li><strong>Supabase</strong> (Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapur 049513) – Datenbank für die Speicherung von Kontaktformular-Anfragen. Die Daten werden in der EU-Region eu-central-1 (Frankfurt am Main) gehostet. Die Anfragen liegen in einer eigenen, gesondert geschützten Tabelle des Datenbank-Projekts, das ich auch für die App „Coach Hub" nutze.</li>
               <li><strong>Resend (Plus Five Five, Inc.)</strong> – Versand der Kontaktformular-Benachrichtigungen per E-Mail (transaktionaler E-Mail-Dienst, USA; siehe Ziffer 9).</li>
               <li><strong>Cloudflare, Inc.</strong> (101 Townsend Street, San Francisco, CA 94107, USA) – Domain-Name-System (DNS) und E-Mail-Routing. Cloudflare betreibt die Nameserver der Domain (Auflösung von jakob-neumann.net zu IP-Adressen) und empfängt eingehende E-Mails an Adressen der Domain, die anschließend an mein E-Mail-Postfach weitergeleitet werden. Dabei verarbeitet Cloudflare insbesondere die IP-Adresse der anfragenden Person sowie bei eingehenden E-Mails Absenderadressen, Header und Inhalte temporär. Cloudflare ist ein US-Unternehmen (siehe Ziffer 9).</li>
             </ul>
