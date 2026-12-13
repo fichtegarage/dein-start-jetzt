@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Send, CheckCircle, Phone } from "lucide-react";
+import { Send, CheckCircle, Phone, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -17,6 +17,7 @@ type Anfrageart = "allgemein" | "einzelstunde";
 const EINZELSTUNDE_KOPF = "Anfrage: Einzelstunde";
 const EINZELSTUNDE_FUSS = `Bedingungen für die Einzelstunde (Fassung ${BEDINGUNGEN_EINZELSTUNDE_FASSUNG}) per Häkchen bestätigt.`;
 const KONTAKT_URL = "https://buchung.jakob-neumann.net/api/lead-submit?type=contact";
+const WHATSAPP_URL = "https://wa.me/4915567251650?text=" + encodeURIComponent("Hallo Jakob, ich habe eine Frage zum Training.");
 const MAX_NACHRICHT = 1000 - EINZELSTUNDE_KOPF.length - EINZELSTUNDE_FUSS.length - 4;
 
 const contactSchema = z.object({
@@ -152,21 +153,39 @@ const Contact = () => {
     <section id="kontakt" className="section-padding">
       <div ref={ref} className={`container transition-all duration-700 ease-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}>
         <div className="max-w-xl mx-auto">
-          <div className="text-center mb-12">
+          <div className="text-center mb-8">
             <h2 className="text-2xl md:text-3xl font-semibold mb-4">
               Oder schreib mir einfach
             </h2>
             <p className="text-lg text-muted-foreground">
-              Schreib mir eine Nachricht. Ich freue mich von dir zu hören.
+              Wie es dir am liebsten ist.
             </p>
-            {/* Anruf-Knopf (W7): reiner tel:-Link, kein Drittanbieter. Nummer wie im Impressum. */}
-            <a
-              href="tel:+4915567251650"
-              className="inline-flex items-center gap-2 mt-5 min-h-11 px-5 rounded-full border border-border text-[15px] font-medium hover:bg-secondary transition-colors"
-            >
-              <Phone className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
-              <span>Lieber anrufen: <span className="whitespace-nowrap">0155 67251650</span></span>
-            </a>
+            {/* Anruf-Knopf (W7): reiner tel:-Link, kein Drittanbieter. Nummer wie im Impressum.
+                WhatsApp-Knopf: reiner wa.me-Link ohne eingebettetes Skript; Daten gehen erst beim
+                Antippen an WhatsApp (Website-DSE Ziffer 4a, Version 6). */}
+            <div className="flex flex-wrap justify-center gap-3 mt-4">
+              <a
+                href="tel:+4915567251650"
+                aria-label="Anrufen: 0155 67251650"
+                className="inline-flex items-center gap-2 min-h-11 px-5 rounded-full border border-border text-[15px] font-medium hover:bg-secondary transition-colors"
+              >
+                <Phone className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                <span>Anrufen<span className="hidden md:inline whitespace-nowrap">: 0155 67251650</span></span>
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 min-h-11 px-5 rounded-full border border-border text-[15px] font-medium hover:bg-secondary transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
+            <p className="mt-3 text-xs text-muted-foreground">
+              WhatsApp erhält erst beim Antippen Daten, siehe{" "}
+              <a href="/datenschutz#whatsapp" className="underline">Datenschutz</a>.
+            </p>
           </div>
 
           <div className="bg-card rounded-3xl p-8 md:p-10 border border-border">
