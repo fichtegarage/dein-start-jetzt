@@ -16,6 +16,7 @@ import { BEDINGUNGEN_EINZELSTUNDE_FASSUNG } from "@/lib/einzelstunde";
 type Anfrageart = "allgemein" | "einzelstunde";
 const EINZELSTUNDE_KOPF = "Anfrage: Einzelstunde";
 const EINZELSTUNDE_FUSS = `Bedingungen für die Einzelstunde (Fassung ${BEDINGUNGEN_EINZELSTUNDE_FASSUNG}) per Häkchen bestätigt.`;
+const KONTAKT_URL = "https://buchung.jakob-neumann.net/api/lead-submit?type=contact";
 const MAX_NACHRICHT = 1000 - EINZELSTUNDE_KOPF.length - EINZELSTUNDE_FUSS.length - 4;
 
 const contactSchema = z.object({
@@ -33,6 +34,7 @@ const Contact = () => {
   const einzelstundeMessage = "Hallo Jakob, ich möchte eine Einzelstunde reservieren.\nWunschtermine: \nDaran möchte ich arbeiten: ";
   const [anfrageart, setAnfrageart] = useState<Anfrageart>("allgemein");
   const [bedingungenOk, setBedingungenOk] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -107,18 +109,20 @@ const Contact = () => {
     setIsSubmitting(true);
 
     try {
-      // Supabase erst beim Absenden laden: hält das große Paket aus dem ersten Seitenaufruf heraus.
-      const { supabase } = await import("@/integrations/supabase/client");
-      const { data, error } = await supabase.functions.invoke("send-contact-email", {
-        body: {
+      // Seit 13.12.2026 läuft das Formular über den Coach Hub (vorher eigenes Supabase-Projekt,
+      // das bei Inaktivität pausierte). Mail-Fehler erscheinen dort im Dashboard.
+      const antwort = await fetch(KONTAKT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
           name: result.data.name,
           email: result.data.email,
           message: nachricht,
-        },
+          website: honeypot,
+        }),
       });
-
-      if (error) throw error;
-      if (data?.error) throw new Error(data.error);
+      const data = await antwort.json().catch(() => ({}));
+      if (!antwort.ok) throw new Error(data?.error || `HTTP ${antwort.status}`);
 
       setIsSubmitted(true);
       toast({
@@ -136,7 +140,7 @@ const Contact = () => {
       console.error("Contact form error:", err);
       toast({
         title: "Fehler beim Senden",
-        description: "Bitte versuche es später erneut oder schreib mir direkt eine E-Mail.",
+        description: "Bitte versuche es später erneut, ruf mich an (0155 67251650) oder schreib an hallo@jakob-neumann.net.",
         variant: "destructive",
       });
     } finally {
@@ -178,6 +182,19 @@ const Contact = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
+                {/* Honeypot gegen Bots: für Menschen unsichtbar und nicht per Tab erreichbar */}
+                <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                  <label htmlFor="website">Website</label>
+                  <input
+                    id="website"
+                    name="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                  />
+                </div>
                 <fieldset>
                   <legend className="block text-sm font-medium mb-2">Worum geht es?</legend>
                   <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-secondary">
