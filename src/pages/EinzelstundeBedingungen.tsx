@@ -4,7 +4,8 @@
 // Textänderungen nur nach Freigabe durch die Rolle Verträge.
 import SEOHead from "@/components/SEOHead";
 
-export const BEDINGUNGEN_EINZELSTUNDE_FASSUNG = "1.0";
+import { BEDINGUNGEN_EINZELSTUNDE_FASSUNG } from "@/lib/einzelstunde";
+export { BEDINGUNGEN_EINZELSTUNDE_FASSUNG };
 
 const ziffern: { titel: string; text: string }[] = [
   {

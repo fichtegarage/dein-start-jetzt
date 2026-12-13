@@ -1,14 +1,13 @@
 import { useState, useEffect } from "react";
-import { Send, CheckCircle } from "lucide-react";
+import { Send, CheckCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { z } from "zod";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
-import { supabase } from "@/integrations/supabase/client";
 import { Checkbox } from "@/components/ui/checkbox";
-import { BEDINGUNGEN_EINZELSTUNDE_FASSUNG } from "@/pages/EinzelstundeBedingungen";
+import { BEDINGUNGEN_EINZELSTUNDE_FASSUNG } from "@/lib/einzelstunde";
 
 // Einzelstunde (10.12.2026): gleiches Formular, gleiche Felder, gleiche
 // Serverfunktion. Anfrageart und Häkchen-Bestätigung landen nur als Text in der
@@ -108,6 +107,8 @@ const Contact = () => {
     setIsSubmitting(true);
 
     try {
+      // Supabase erst beim Absenden laden: hält das große Paket aus dem ersten Seitenaufruf heraus.
+      const { supabase } = await import("@/integrations/supabase/client");
       const { data, error } = await supabase.functions.invoke("send-contact-email", {
         body: {
           name: result.data.name,
@@ -154,6 +155,14 @@ const Contact = () => {
             <p className="text-lg text-muted-foreground">
               Schreib mir eine Nachricht. Ich freue mich von dir zu hören.
             </p>
+            {/* Anruf-Knopf (W7): reiner tel:-Link, kein Drittanbieter. Nummer wie im Impressum. */}
+            <a
+              href="tel:+4915567251650"
+              className="inline-flex items-center gap-2 mt-5 min-h-11 px-5 rounded-full border border-border text-[15px] font-medium hover:bg-secondary transition-colors"
+            >
+              <Phone className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+              <span>Lieber anrufen: <span className="whitespace-nowrap">0155 67251650</span></span>
+            </a>
           </div>
 
           <div className="bg-card rounded-3xl p-8 md:p-10 border border-border">

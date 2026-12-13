@@ -10,7 +10,7 @@
 
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import jakobFoto from "@/assets/jakob-foto.jpg";
+import jakobFoto from "@/assets/jakob-foto.webp";
 import { BUCHUNG_URL_WEBSITE } from "@/lib/booking";
 
 const Hero = () => {
@@ -35,7 +35,7 @@ const Hero = () => {
               className="text-[13px] font-medium mb-3 md:mb-4 animate-fade-in tracking-[0.06em] uppercase"
               style={{ color: "#3A4459" }}
             >
-              Personal Training &amp; Gruppenkurse in Augsburg
+              <span className="whitespace-nowrap">Personal Training in Augsburg</span> · <span className="whitespace-nowrap">Kraft &amp; Haltung</span>
             </p>
 
             <h1
@@ -74,7 +74,10 @@ const Hero = () => {
               <img
                 src={jakobFoto}
                 alt="Jakob Neumann"
-                className="w-48 md:w-64 lg:w-80 rounded-2xl object-cover"
+                width={960}
+                height={1280}
+                fetchPriority="high"
+                className="w-48 md:w-64 lg:w-80 h-auto rounded-2xl object-cover"
               />
               <div className="text-center">
                 <p

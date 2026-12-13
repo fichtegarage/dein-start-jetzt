@@ -24,7 +24,6 @@ const START_FAQ_IDS = [
   "wen-sport",
   "wen-verletzung",
   "ablauf-erstgespraech",
-  "ablauf-ort",
   "ablauf-mitgliedschaft",
   "erwartung-ergebnisse",
   "erwartung-frueher-aufgehoert",

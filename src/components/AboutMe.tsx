@@ -1,5 +1,5 @@
 import { useState } from "react";
-import jakobCoaching from "@/assets/jakob-coaching.jpg";
+import jakobCoaching from "@/assets/jakob-coaching.webp";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
@@ -32,8 +32,8 @@ const AboutMe = () => {
               src={jakobCoaching}
               alt="Jakob Neumann im Gespräch mit einer Kundin beim Personal Training"
               className="w-full max-w-md lg:max-w-none rounded-2xl object-cover"
-              width={1200}
-              height={900}
+              width={1000}
+              height={750}
               loading="lazy"
             />
           </div>

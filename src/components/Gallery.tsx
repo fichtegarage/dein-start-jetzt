@@ -76,7 +76,9 @@ const galleryImages: GalleryImage[] = [
 // Die Anzahl muss ein Vielfaches der Spaltenzahl sein — sonst verteilt
 // CSS-Columns die Kacheln ungleichmäßig und lässt die letzte Spalte leer.
 // Die Klassen stehen als vollständige Strings da, damit Tailwind sie findet.
-const TEASER_EAGER_COUNT = 4;
+// Raster lädt verkleinerte Vorschaubilder (640 px breit, /thumb/), die Lightbox das Original.
+// Alle Rasterbilder lazy: Die Galerie liegt weit unter der Falz (Ladezeit-Pass Dez. 2026).
+const thumbSrc = (src: string) => src.replace("/images/gallery/", "/images/gallery/thumb/");
 
 const teaserClass = (index: number): string => {
   if (index <= 2) return "block"; // in jedem Breakpoint Teil des Teasers
@@ -226,9 +228,10 @@ const Gallery = () => {
               } w-full break-inside-avoid mb-4 md:mb-5 rounded-2xl overflow-hidden bg-secondary card-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground`}
             >
               <img
-                src={image.src}
+                src={thumbSrc(image.src)}
                 alt={image.alt}
-                loading={index < TEASER_EAGER_COUNT ? "eager" : "lazy"}
+                loading="lazy"
+                decoding="async"
                 style={{ aspectRatio: image.aspectRatio ?? "3 / 2" }}
                 className="w-full h-full object-cover block transition-transform duration-300 ease-out group-hover:scale-[1.02]"
               />
