@@ -16,6 +16,11 @@ const faqCategories = [
         a: "Nein. Mein Ansatz ist genau für Menschen gemacht, die neu einsteigen oder nach einer langen Pause wieder anfangen wollen. Kein Leistungsdruck, kein Vergleich. Aber: auch wenn du schon länger Sport machst und das Gefühl hast, zu stagnieren kann ich dich unterstützen, das nächste Level zu erreichen.",
       },
       {
+        id: "wen-buero",
+        q: "Ich sitze den ganzen Tag im Büro. Ist das Training etwas für mich?",
+        a: "Gerade dann. Wir bauen Kraft für Rücken, Schultern und Gesäß auf und arbeiten an der Beweglichkeit von Hüfte und Brustwirbelsäule. Im Assessment schauen wir uns deine Haltung an, und du bekommst kurze Routinen, die in deinen Arbeitstag passen. Als lizenzierter Rückenkursleiter kenne ich die typischen Baustellen von Vielsitzern. Training ersetzt aber keine Therapie: Akute Beschwerden klär bitte vorher ärztlich ab.",
+      },
+      {
         id: "wen-verletzung",
         q: "Ich habe eine Verletzung oder chronische Beschwerden. Kann ich trotzdem trainieren?",
         a: "In vielen Fällen ja – das klären wir im Erstgespräch. Ich bin kein Arzt und ersetze keine medizinische Behandlung, aber ich baue dein Training so auf, dass bestehende Beschwerden berücksichtigt werden. Relevante ärztliche Empfehlungen kannst du gerne mitbringen.",
