@@ -193,7 +193,7 @@ section[id] {
 
 @layer components {
   .section-padding {
-    @apply px-6 py-20 md:px-8 md:py-[6.5rem]; /* 80px / 104px */
+    @apply px-6 py-16 md:px-8 md:py-24; /* Dez. 2026 gestrafft: 64px mobil / 96px ab md (vorher 80 / 104) */
   }
 
   .section-alt {

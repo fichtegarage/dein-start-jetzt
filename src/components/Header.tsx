@@ -21,14 +21,11 @@ const Header = () => {
     label: "Für wen",
     href: "#zielgruppe"
   }, {
+    label: "Schwerpunkte",
+    href: "#schwerpunkte"
+  }, {
     label: "Über mich",
     href: "#ueber-mich"
-  }, {
-    label: "Galerie",
-    href: "#galerie"
-  }, {
-    label: "Ansatz",
-    href: "#ansatz"
   }, {
     label: "App",
     href: "#coach-hub"

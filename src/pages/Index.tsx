@@ -4,7 +4,7 @@ import Hero from "@/components/Hero";
 import Philosophy from "@/components/Philosophy";
 import TargetAudience from "@/components/TargetAudience";
 import Process from "@/components/Process";
-import CoachingApproach from "@/components/CoachingApproach";
+import Schwerpunkte from "@/components/Schwerpunkte";
 import CoachHub from "@/components/CoachHub";
 import AboutMe from "@/components/AboutMe";
 import Gallery from "@/components/Gallery";
@@ -25,7 +25,7 @@ const Index = () => {
     <div className="min-h-screen">
       <SEOHead
   title="Personal Trainer Augsburg | Jakob Neumann Training"
-  description="Persönliches Indoor-Personal-Training in Augsburg. Einzelsessions im JohnReed Augsburg, App-gestützte Trainingspläne, persönliche Begleitung. Aufbauen, nicht aufpumpen."
+  description="Personal Training in Augsburg: Kraft aufbauen, Haltung und Rücken stärken, gerade wenn du viel sitzt. Einzelsessions im JohnReed, Trainingsplan in der App."
   canonical="https://www.jakob-neumann.net/"
 />
       <Header />
@@ -34,10 +34,10 @@ const Index = () => {
         <Hero />
         <Philosophy />
         <TargetAudience />
+        <Schwerpunkte />
         <Process />
         <AboutMe />
         <Gallery />
-        <CoachingApproach />
         <CoachHub />
         {/* <OutdoorTraining /> */}
         {/* <OutdoorQuote /> */}

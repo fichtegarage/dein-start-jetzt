@@ -15,14 +15,14 @@ const TargetAudience = () => {
         "Du hast lange keinen Sport gemacht und weißt nicht, wo du anfangen sollst? Ich begleite dich Schritt für Schritt.",
     },
     {
-      title: "Mehr Durchhaltevermögen",
+      title: "Du sitzt viel",
       description:
-        "Du hast schon öfter begonnen und wieder aufgehört? Gemeinsam finden wir heraus, was dich dranbleiben lässt.",
+        "Schreibtisch, Auto, Sofa: Rücken und Schultern merken das? Wir bauen gezielt Kraft und Beweglichkeit auf, passend zu deinem Arbeitsalltag.",
     },
     {
-      title: "Mehr Motivation",
+      title: "Mehr Durchhaltevermögen",
       description:
-        "Dir fehlt der Antrieb und die Energie? Ich helfe dir, deine innere Motivation zu entdecken und zu stärken.",
+        "Du hast schon öfter begonnen und wieder aufgehört, oder dir fehlt der Antrieb? Gemeinsam finden wir heraus, was dich dranbleiben lässt.",
     },
     {
       title: "Mehr Selbstwertgefühl",
@@ -52,7 +52,7 @@ const TargetAudience = () => {
           {audiences.map((item, index) => (
             <div
               key={item.title}
-              className="p-8 md:p-10 rounded-2xl bg-card border border-border card-hover cursor-default"
+              className="p-6 md:p-8 rounded-2xl bg-card border border-border card-hover cursor-default"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               {/* H3: Ink 1 Mitternacht — Brand Guide Card Title 20/600/–1.8% */}

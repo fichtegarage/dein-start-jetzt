@@ -61,10 +61,10 @@ const Process = () => {
           {steps.map(({ number, title, description, label }) => (
             <li
               key={number}
-              className="flex flex-col p-8 rounded-2xl bg-card border border-border card-hover cursor-default"
+              className="flex flex-col p-6 md:p-8 rounded-2xl bg-card border border-border card-hover cursor-default"
             >
               <div
-                className="w-11 h-11 rounded-full flex items-center justify-center mb-6 text-lg font-semibold"
+                className="w-11 h-11 rounded-full flex items-center justify-center mb-4 md:mb-6 text-lg font-semibold"
                 style={{ backgroundColor: "#1B3A5C1A", color: "#1B3A5C" }}
                 aria-hidden="true"
               >
