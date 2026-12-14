@@ -79,12 +79,12 @@ const faqCategories = [
       {
         id: "pakete-unterschied",
         q: "Was ist der Unterschied zwischen den drei Paketen?",
-        a: "Die Leistungen sind in allen drei Paketen identisch: Assessment, Trainingsplan in der App, automatische Progression. Unterschiedlich sind nur Session-Anzahl und Laufzeit: Starter (5 Sessions, 3 Monate) zum Kennenlernen, Transformation (10 Sessions, 6 Monate) als Sweet Spot für echte Gewohnheiten, Intensiv (20 Sessions, 12 Monate) für nachhaltige Veränderung.",
+        a: "Die Leistungen sind in allen drei Paketen identisch: Assessment, Trainingsplan in der App, automatische Progression. Unterschiedlich sind nur Session-Anzahl und Laufzeit: Starter (5 Sessions, 3 Monate) zum Kennenlernen, Transformation (10 Sessions, 6 Monate) als Sweet Spot für echte Gewohnheiten, Intensiv (20 Sessions, 12 Monate) für nachhaltige Veränderung. Die drei Pakete sind Beispiele: Passt keins, stellen wir dein Paket gemeinsam zusammen.",
       },
       {
         id: "pakete-vertrag",
         q: "Wie bin ich vertraglich gebunden?",
-        a: "Du schließt mit mir einen schriftlichen Vertrag über das gewählte Paket ab – mit einer festen Laufzeit (3, 6 oder 12 Monate). Es gibt kein Abo und nichts, was sich automatisch verlängert. Eine ordentliche Kündigung mitten in der Laufzeit ist nicht vorgesehen, eine außerordentliche aus wichtigem Grund (z. B. längere Erkrankung) ist beidseitig möglich. Sessions, die am Ende der Laufzeit übrig sind, verfallen nicht – sie werden als Gutschrift auf ein Folgepaket angerechnet, 12 Monate gültig.",
+        a: "Du schließt mit mir einen schriftlichen Vertrag über dein Paket ab – mit einer festen Laufzeit, die mit deinem Trainingsstart beginnt. Es gibt kein Abo und nichts, was sich automatisch verlängert. Eine ordentliche Kündigung mitten in der Laufzeit ist nicht vorgesehen, eine außerordentliche aus wichtigem Grund (z. B. längere Erkrankung) ist beidseitig möglich. Sessions, die am Ende der Laufzeit übrig sind, verfallen nicht – sie werden als Gutschrift auf ein Folgepaket angerechnet, 12 Monate gültig.",
       },
       {
         id: "pakete-einzeleinheiten",
@@ -94,12 +94,12 @@ const faqCategories = [
       {
         id: "pakete-bezahlung",
         q: "Wie bezahle ich?",
-        a: "Per Banküberweisung nach dem Erstgespräch und vor der ersten Einheit. Du erhältst eine Rechnung.",
+        a: "Per Banküberweisung, entweder auf einmal vor der ersten Einheit oder monatlich ohne Aufpreis. Monatlich heißt: Du zahlst jeden Monat im Voraus deinen Monatsbetrag, den ersten vor der ersten Einheit. Dein Preis gilt für die ganze Laufzeit. Du erhältst eine Rechnung.",
       },
       {
         id: "pakete-zusatz-sessions",
         q: "Kann ich mehr Sessions zubuchen oder zu einem größeren Paket wechseln?",
-        a: "Ja, beides. Innerhalb deiner Paketlaufzeit kannst du jederzeit zusätzliche Sessions zubuchen. Der Preis pro Zusatz-Session entspricht dem regulären anteiligen Paketpreis – bei Transformation also 89 € pro Zusatz-Session, auch dann, wenn du dein Paket über eine Aktion vergünstigt bekommen hast. Wenn dein Paket ausläuft, entscheidest du frei neu und kannst direkt ein größeres wählen. Sag mir einfach Bescheid.",
+        a: "Ja, beides. Innerhalb deiner Paketlaufzeit kannst du jederzeit zusätzliche Sessions zubuchen. Eine Zusatz-Session kostet so viel wie eine Session in deinem Vertrag. Wenn dein Paket ausläuft, entscheidest du frei neu und kannst direkt ein größeres wählen. Sag mir einfach Bescheid.",
       },
     ],
   },

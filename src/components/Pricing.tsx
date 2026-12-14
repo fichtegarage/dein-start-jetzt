@@ -10,6 +10,11 @@
 // Einzelstunde (10.12.2026): eigener Block unter den Paketen, keine vierte
 // Paketkarte. Nur auf der Hauptseite (nicht compact), Button führt ins
 // Kontaktformular (#kontakt) und schaltet dort die Einzelstunden-Anfrage ein.
+// Flexible Angebote (14.12.2026, BPL-Konzept v1.0, Vertrag 1.3.0): Wert vor Preis,
+// Monatsbetrag neben dem Gesamtpreis (Gesamtpreis bleibt hervorgehoben, PAngV),
+// Beträge wie der Vertragsgenerator im Coach Hub (gleicher Monatsbetrag, erster
+// Monat gleicht aus). Nie „Raten“/„Finanzierung“ schreiben (§ 506 BGB n. F.).
+// Tür „Nichts Passendes dabei?“ ohne Preis, führt ins Kontaktformular.
 
 import { Check, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -27,6 +32,21 @@ const openEinzelstundeAnfrage = () => {
   document.getElementById("kontakt")?.scrollIntoView({ behavior: "smooth" });
 };
 
+const openWunschpaketAnfrage = () => {
+  window.dispatchEvent(
+    new CustomEvent("prefill-contact", {
+      detail: { mode: "allgemein", message: "Hallo Jakob, keins der Pakete passt genau zu mir. Das wünsche ich mir: " },
+    }),
+  );
+  document.getElementById("kontakt")?.scrollIntoView({ behavior: "smooth" });
+};
+
+const FEATURES = [
+  "Assessment inkludiert (eigene Einheit)",
+  "Trainingsplan in der App mit automatischer Progression",
+  "Sessions im JohnReed Augsburg",
+];
+
 const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps) => {
   const { ref, isVisible } = useScrollAnimation();
 
@@ -35,28 +55,17 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
       name: "Starter",
       price: "470",
       pricePerSession: "94",
-      description: "5 Trainings-Sessions à 60 Min. • gültig 3 Monate",
-      features: [
-        "Assessment inkludiert (eigene Einheit)",
-        "Trainingsplan in der App",
-        "Sessions im JohnReed Augsburg",
-        "Automatische Progression",
-        "Zubuchung möglich (regulärer anteiliger Preis)",
-      ],
+      description: "5 × 60 Min. · 3 Monate nach Plan",
+      monthly: null as string | null,
       popular: false,
     },
     {
       name: "Transformation",
       price: "890",
       pricePerSession: "89",
-      description: "10 Trainings-Sessions à 60 Min. • gültig 6 Monate",
-      features: [
-        "Assessment inkludiert (eigene Einheit)",
-        "Trainingsplan in der App",
-        "Sessions im JohnReed Augsburg",
-        "Automatische Progression",
-        "Zubuchung möglich (regulärer anteiliger Preis)",
-      ],
+      description: "10 × 60 Min. · 6 Monate nach Plan",
+      // Generator: 1. Monat 150 €, 2. bis 6. Monat je 148 € (Summe 890 €)
+      monthly: "148",
       popular: true,
       note: "Sweet Spot für echte Gewohnheiten",
     },
@@ -64,14 +73,9 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
       name: "Intensiv",
       price: "1.700",
       pricePerSession: "85",
-      description: "20 Trainings-Sessions à 60 Min. • gültig 12 Monate",
-      features: [
-        "Assessment inkludiert (eigene Einheit)",
-        "Trainingsplan in der App",
-        "Sessions im JohnReed Augsburg",
-        "Automatische Progression",
-        "Zubuchung möglich (regulärer anteiliger Preis)",
-      ],
+      description: "20 × 60 Min. · 12 Monate nach Plan",
+      // Generator: 1. Monat 149 €, 2. bis 12. Monat je 141 € (Summe 1.700 €)
+      monthly: "141",
       popular: false,
       note: "Für nachhaltige Veränderung",
     },
@@ -91,7 +95,7 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
             Pakete & Preise
           </h2>
           <p className="text-lg text-muted-foreground">
-            Drei Pakete, eine Methode. Das Assessment ist in jedem Paket enthalten und zählt nicht als Trainings-Session. Welches Paket zu dir passt, klären wir in Ruhe im kostenlosen Erstgespräch.
+            Am Anfang begleite ich dich eng, danach werden die Abstände größer. Dazwischen sagt dir die App, was du trainierst. Zahlen kannst du auf einmal oder monatlich, ohne Aufpreis.
           </p>
         </div>
 
@@ -122,6 +126,11 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
 
               <div className="mb-6">
                 <span className="text-4xl font-semibold">{pkg.price}€</span>
+                {pkg.monthly && (
+                  <p className="text-sm font-medium mt-1" style={{ color: "#1B3A5C" }}>
+                    oder ab {pkg.monthly}€ im Monat
+                  </p>
+                )}
                 <p className="text-sm text-muted-foreground mt-1">
                   {pkg.pricePerSession}€ je Session
                 </p>
@@ -134,7 +143,7 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
               </div>
 
               <ul className="space-y-3 mb-8">
-                {(compact ? pkg.features.slice(0, 3) : pkg.features).map((feature) => (
+                {FEATURES.map((feature) => (
                   <li key={feature} className="flex items-start gap-3">
                     <Check
                       className="w-4 h-4 mt-0.5 flex-shrink-0"
@@ -180,20 +189,32 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
           ))}
         </div>
 
+        {/* ── Vierte Tür: individuelles Paket, ohne Preis ── */}
+        <div className="max-w-2xl mx-auto mt-10 text-center text-balance">
+          <p className="text-lg font-semibold mb-1">Nichts Passendes dabei?</p>
+          <p className="text-muted-foreground">
+            {compact
+              ? "Sag es mir im Erstgespräch. Gemeinsam finden wir eine Lösung, die zu deinen Zielen passt."
+              : "Schreib mir trotzdem, per Nachricht oder WhatsApp. Gemeinsam finden wir eine Lösung, die zu deinen Zielen passt."}
+          </p>
+          {!compact && (
+            <Button type="button" variant="link" className="h-auto px-0 text-foreground underline underline-offset-4" onClick={openWunschpaketAnfrage}>
+              Nachricht schreiben
+              <ArrowRight className="ml-2 w-4 h-4" strokeWidth={1.5} />
+            </Button>
+          )}
+        </div>
+
         {/* ── Einzelstunde ── */}
         {!compact && (
-          <div className="max-w-5xl mx-auto mt-14 md:mt-16">
-            <p className="text-center text-muted-foreground mb-6 max-w-2xl mx-auto text-balance">
-              Du willst richtig starten? Dann ist ein Paket dein Weg, mit kostenlosem Erstgespräch.
-              Du willst erst mal Hilfe bei ein paar Übungen? Dann ist die Einzelstunde dein Weg.
-            </p>
+          <div className="max-w-5xl mx-auto mt-8 md:mt-10">
             <div
               id="einzelstunde"
               className="bg-card rounded-2xl p-8 md:p-10 border border-border grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-center"
               style={{ boxShadow: "0 1px 3px 0 hsl(216 51% 12% / 0.06)" }}
             >
               <div>
-                <p className="text-sm text-muted-foreground mb-1">Einzelstunde · Technik-Hilfe ohne Paket</p>
+                <p className="text-sm text-muted-foreground mb-1">Erst mal nur Hilfe bei ein paar Übungen? · Einzelstunde ohne Paket</p>
                 <h3 className="text-2xl font-semibold mb-4">Erst mal eine Stunde</h3>
                 <p className="text-muted-foreground leading-relaxed">
                   Du willst wissen, ob deine Kniebeuge sitzt, wie du am Kabelzug richtig ruderst oder wo du im Gym überhaupt anfangen sollst? Dann frag eine Einzelstunde an. Wir arbeiten 60 Minuten an den Übungen, die dir wichtig sind. Ohne Paket, ohne Laufzeit, ohne Verkaufsgespräch.

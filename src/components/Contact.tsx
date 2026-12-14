@@ -50,6 +50,7 @@ const Contact = () => {
         wechsleAnfrageart("einzelstunde");
         return;
       }
+      if (detail?.mode === "allgemein") wechsleAnfrageart("allgemein");
       if (detail?.message) {
         setFormData((prev) => ({ ...prev, message: detail.message }));
       }
