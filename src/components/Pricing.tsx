@@ -16,7 +16,7 @@
 // Monat gleicht aus). Nie „Raten“/„Finanzierung“ schreiben (§ 506 BGB n. F.).
 // Tür „Nichts Passendes dabei?“ ohne Preis, führt ins Kontaktformular.
 
-import { Check, ArrowRight } from "lucide-react";
+import { Check, ArrowRight, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { BUCHUNG_URL_WEBSITE } from "@/lib/booking";
@@ -41,6 +41,9 @@ const openWunschpaketAnfrage = () => {
   document.getElementById("kontakt")?.scrollIntoView({ behavior: "smooth" });
 };
 
+const WHATSAPP_WUNSCH_URL =
+  "https://wa.me/4915567251650?text=" + encodeURIComponent("Hallo Jakob, keins der Pakete passt genau zu mir.");
+
 const FEATURES = [
   "Assessment inkludiert (eigene Einheit)",
   "Trainingsplan in der App mit automatischer Progression",
@@ -54,7 +57,6 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
     {
       name: "Starter",
       price: "470",
-      pricePerSession: "94",
       description: "5 × 60 Min. · 3 Monate nach Plan",
       monthly: null as string | null,
       popular: false,
@@ -62,22 +64,18 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
     {
       name: "Transformation",
       price: "890",
-      pricePerSession: "89",
       description: "10 × 60 Min. · 6 Monate nach Plan",
       // Generator: 1. Monat 150 €, 2. bis 6. Monat je 148 € (Summe 890 €)
       monthly: "148",
       popular: true,
-      note: "Sweet Spot für echte Gewohnheiten",
     },
     {
       name: "Intensiv",
       price: "1.700",
-      pricePerSession: "85",
       description: "20 × 60 Min. · 12 Monate nach Plan",
       // Generator: 1. Monat 149 €, 2. bis 12. Monat je 141 € (Summe 1.700 €)
       monthly: "141",
       popular: false,
-      note: "Für nachhaltige Veränderung",
     },
   ];
 
@@ -95,7 +93,7 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
             Pakete & Preise
           </h2>
           <p className="text-lg text-muted-foreground">
-            Am Anfang begleite ich dich eng, danach werden die Abstände größer. Dazwischen sagt dir die App, was du trainierst. Zahlen kannst du auf einmal oder monatlich, ohne Aufpreis.
+            Wann du wie eng begleitet wirst, entscheidest du: wöchentlich zum Start, kurz vor deinem Ziel oder einfach dann, wenn du es brauchst. Dazwischen sagt dir die App, was du trainierst.
           </p>
         </div>
 
@@ -126,20 +124,9 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
 
               <div className="mb-6">
                 <span className="text-4xl font-semibold">{pkg.price}€</span>
-                {pkg.monthly && (
-                  <p className="text-sm font-medium mt-1" style={{ color: "#1B3A5C" }}>
-                    oder ab {pkg.monthly}€ im Monat
-                  </p>
-                )}
                 <p className="text-sm text-muted-foreground mt-1">
-                  {pkg.pricePerSession}€ je Session
+                  {pkg.monthly ? `oder monatlich ab ${pkg.monthly}€` : "einmalig, vor der ersten Einheit"}
                 </p>
-                {pkg.note && !compact && (
-                  /* note: Nachtblau statt trust-badge */
-                  <p className="text-sm mt-2 font-medium" style={{ color: "#1B3A5C" }}>
-                    {pkg.note}
-                  </p>
-                )}
               </div>
 
               <ul className="space-y-3 mb-8">
@@ -190,24 +177,47 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
         </div>
 
         {/* ── Vierte Tür: individuelles Paket, ohne Preis ── */}
-        <div className="max-w-2xl mx-auto mt-10 text-center text-balance">
-          <p className="text-lg font-semibold mb-1">Nichts Passendes dabei?</p>
-          <p className="text-muted-foreground">
-            {compact
-              ? "Sag es mir im Erstgespräch. Gemeinsam finden wir eine Lösung, die zu deinen Zielen passt."
-              : "Schreib mir trotzdem, per Nachricht oder WhatsApp. Gemeinsam finden wir eine Lösung, die zu deinen Zielen passt."}
-          </p>
-          {!compact && (
-            <Button type="button" variant="link" className="h-auto px-0 text-foreground underline underline-offset-4" onClick={openWunschpaketAnfrage}>
-              Nachricht schreiben
-              <ArrowRight className="ml-2 w-4 h-4" strokeWidth={1.5} />
+        <div
+          className="max-w-5xl mx-auto mt-8 rounded-2xl p-8 bg-foreground text-background grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 md:gap-12 items-center"
+        >
+          <div>
+            <h3 className="text-2xl font-semibold mb-3">Nichts Passendes dabei?</h3>
+            <p className="opacity-80 leading-relaxed">
+              Schreib mir trotzdem. Gemeinsam finden wir eine Lösung, die zu deinen Zielen passt.
+            </p>
+          </div>
+          {compact ? (
+            <Button asChild variant="secondary" className="w-full md:w-auto h-auto min-h-11 px-6 whitespace-normal">
+              <a href={ctaHref} target={ctaTarget} rel={ctaTarget === "_blank" ? "noopener noreferrer" : undefined}>
+                Kostenloses Erstgespräch buchen
+              </a>
             </Button>
+          ) : (
+            <div className="flex flex-col gap-3 md:min-w-[220px]">
+              <Button type="button" variant="secondary" className="w-full h-auto min-h-11 px-6" onClick={openWunschpaketAnfrage}>
+                Nachricht schreiben
+                <ArrowRight className="ml-2 w-4 h-4" strokeWidth={1.5} />
+              </Button>
+              <a
+                href={WHATSAPP_WUNSCH_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 min-h-11 px-6 rounded-full border border-background/40 text-sm font-medium hover:bg-background/10 transition-colors"
+              >
+                <MessageCircle className="w-4 h-4" strokeWidth={1.5} aria-hidden="true" />
+                WhatsApp
+              </a>
+              <p className="text-[11px] opacity-70 text-center">
+                WhatsApp erhält erst beim Antippen Daten, siehe{" "}
+                <a href="/datenschutz#whatsapp" className="underline">Datenschutz</a>.
+              </p>
+            </div>
           )}
         </div>
 
         {/* ── Einzelstunde ── */}
         {!compact && (
-          <div className="max-w-5xl mx-auto mt-8 md:mt-10">
+          <div className="max-w-5xl mx-auto mt-6">
             <div
               id="einzelstunde"
               className="bg-card rounded-2xl p-8 md:p-10 border border-border grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-center"

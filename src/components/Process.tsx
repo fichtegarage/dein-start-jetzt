@@ -31,7 +31,7 @@ const steps = [
     number: 4,
     title: "Gecoachte Sessions + App-Training",
     description:
-      "Im JohnReed Augsburg. Am Anfang eng begleitet, später in größeren Abständen, dazwischen trainierst du mit der App.",
+      "Im JohnReed Augsburg. Wie du die Sessions verteilst, entscheidest du. Dazwischen trainierst du mit der App.",
     label: "du bist die Konstante",
   },
 ];
