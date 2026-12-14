@@ -15,7 +15,8 @@
 // Beträge wie der Vertragsgenerator im Coach Hub (gleicher Monatsbetrag, erster
 // Monat gleicht aus). Nie „Raten“/„Finanzierung“ schreiben (§ 506 BGB n. F.).
 // Tür „Nichts Passendes dabei?“ ohne Preis, steht als Abschluss nach der Einzelstunde.
-// § 3 Abs. 3 PAngV: Gesamtpreis bleibt hervorgehoben, Monatsbetrag kleiner.
+// Jakob-Entscheid 14.12.2026: Monatsbetrag groß, Gesamtpreis klein (bewusst gegen
+// § 3 Abs. 3 PAngV, Abmahnrisiko von Jakob übernommen). Gesamtpreis bleibt gut lesbar.
 
 import { Check, ArrowRight, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -59,7 +60,8 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
       name: "Starter",
       price: "470",
       description: "5 × 60 Min. · 3 Monate nach Plan",
-      monthly: null as string | null,
+      // Generator: 1. Monat 158 €, 2. und 3. Monat je 156 € (Summe 470 €)
+      monthly: "156",
       popular: false,
     },
     {
@@ -124,16 +126,14 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
               </div>
 
               <div className="mb-6">
-                <span className="text-4xl font-semibold">{pkg.price}€</span>
-                {pkg.monthly ? (
-                  <p className="mt-2">
-                    <span className="inline-block rounded-full bg-secondary px-3 py-1 text-sm font-semibold" style={{ color: "#1B3A5C" }}>
-                      oder ab {pkg.monthly}€ im Monat
-                    </span>
-                  </p>
-                ) : (
-                  <p className="text-sm text-muted-foreground mt-2 py-1">einmalig, vor der ersten Einheit</p>
-                )}
+                <p>
+                  <span className="text-sm text-muted-foreground mr-1">ab</span>
+                  <span className="text-4xl font-semibold">{pkg.monthly}€</span>
+                  <span className="text-base text-muted-foreground ml-1">im Monat</span>
+                </p>
+                <p className="text-[13px] text-muted-foreground mt-2">
+                  Gesamtpreis {pkg.price}€ · auch einmalig
+                </p>
               </div>
 
               <ul className="space-y-3 mb-8">
