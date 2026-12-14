@@ -14,7 +14,8 @@
 // Monatsbetrag neben dem Gesamtpreis (Gesamtpreis bleibt hervorgehoben, PAngV),
 // Beträge wie der Vertragsgenerator im Coach Hub (gleicher Monatsbetrag, erster
 // Monat gleicht aus). Nie „Raten“/„Finanzierung“ schreiben (§ 506 BGB n. F.).
-// Tür „Nichts Passendes dabei?“ ohne Preis, führt ins Kontaktformular.
+// Tür „Nichts Passendes dabei?“ ohne Preis, steht als Abschluss nach der Einzelstunde.
+// § 3 Abs. 3 PAngV: Gesamtpreis bleibt hervorgehoben, Monatsbetrag kleiner.
 
 import { Check, ArrowRight, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -88,7 +89,7 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
         }`}
       >
         {/* ── Header ── */}
-        <div className="text-center max-w-2xl mx-auto mb-12 md:mb-14">
+        <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
           <h2 className="text-3xl md:text-4xl lg:text-[2.75rem] font-semibold mb-5">
             Pakete & Preise
           </h2>
@@ -124,9 +125,15 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
 
               <div className="mb-6">
                 <span className="text-4xl font-semibold">{pkg.price}€</span>
-                <p className="text-sm text-muted-foreground mt-1">
-                  {pkg.monthly ? `oder monatlich ab ${pkg.monthly}€` : "einmalig, vor der ersten Einheit"}
-                </p>
+                {pkg.monthly ? (
+                  <p className="mt-2">
+                    <span className="inline-block rounded-full bg-secondary px-3 py-1 text-sm font-semibold" style={{ color: "#1B3A5C" }}>
+                      oder ab {pkg.monthly}€ im Monat
+                    </span>
+                  </p>
+                ) : (
+                  <p className="text-sm text-muted-foreground mt-2 py-1">einmalig, vor der ersten Einheit</p>
+                )}
               </div>
 
               <ul className="space-y-3 mb-8">
@@ -176,9 +183,48 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
           ))}
         </div>
 
+        {/* ── Einzelstunde ── */}
+        {!compact && (
+          <div className="max-w-5xl mx-auto mt-6">
+            <div
+              id="einzelstunde"
+              className="bg-card rounded-2xl p-8 md:p-10 border border-border grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-center"
+              style={{ boxShadow: "0 1px 3px 0 hsl(216 51% 12% / 0.06)" }}
+            >
+              <div>
+                <p className="text-sm text-muted-foreground mb-1">Einzelstunde · Technik-Hilfe ohne Paket</p>
+                <h3 className="text-2xl font-semibold mb-4">Erst mal eine Stunde</h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  Du willst wissen, ob deine Kniebeuge sitzt, wie du am Kabelzug richtig ruderst oder wo du im Gym überhaupt anfangen sollst? Dann frag eine Einzelstunde an. Wir arbeiten 60 Minuten an den Übungen, die dir wichtig sind. Ohne Paket, ohne Laufzeit, ohne Verkaufsgespräch.
+                </p>
+                <p className="text-sm mt-4 font-medium" style={{ color: "#1B3A5C" }}>
+                  Wenn du danach mehr willst, rechne ich dir die Stunde innerhalb von 30 Tagen auf ein Paket an.
+                </p>
+              </div>
+              <div className="md:text-right md:min-w-[220px]">
+                <span className="text-4xl font-semibold">99€</span>
+                <p className="text-sm text-muted-foreground mt-1 mb-6">
+                  60 Minuten · im JohnReed Augsburg
+                </p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="w-full h-auto min-h-10 px-4 whitespace-normal text-center"
+                  onClick={openEinzelstundeAnfrage}
+                >
+                  Einzelstunde anfragen
+                  <ArrowRight className="ml-2 w-4 h-4" strokeWidth={1.5} />
+                </Button>
+                <p className="text-[11px] text-muted-foreground text-center mt-3 text-balance">
+                  Unverbindliche Anfrage. Bezahlung nach der Stunde.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
         {/* ── Vierte Tür: individuelles Paket, ohne Preis ── */}
         <div
-          className="max-w-5xl mx-auto mt-8 rounded-2xl p-8 bg-foreground text-background grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 md:gap-12 items-center"
+          className="max-w-5xl mx-auto mt-6 rounded-2xl p-8 bg-foreground text-background grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 md:gap-12 items-center"
         >
           <div>
             <h3 className="text-2xl font-semibold mb-3">Nichts Passendes dabei?</h3>
@@ -215,45 +261,6 @@ const Pricing = ({ compact = false, ctaHref, ctaTarget = "_self" }: PricingProps
           )}
         </div>
 
-        {/* ── Einzelstunde ── */}
-        {!compact && (
-          <div className="max-w-5xl mx-auto mt-6">
-            <div
-              id="einzelstunde"
-              className="bg-card rounded-2xl p-8 md:p-10 border border-border grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-center"
-              style={{ boxShadow: "0 1px 3px 0 hsl(216 51% 12% / 0.06)" }}
-            >
-              <div>
-                <p className="text-sm text-muted-foreground mb-1">Erst mal nur Hilfe bei ein paar Übungen? · Einzelstunde ohne Paket</p>
-                <h3 className="text-2xl font-semibold mb-4">Erst mal eine Stunde</h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  Du willst wissen, ob deine Kniebeuge sitzt, wie du am Kabelzug richtig ruderst oder wo du im Gym überhaupt anfangen sollst? Dann frag eine Einzelstunde an. Wir arbeiten 60 Minuten an den Übungen, die dir wichtig sind. Ohne Paket, ohne Laufzeit, ohne Verkaufsgespräch.
-                </p>
-                <p className="text-sm mt-4 font-medium" style={{ color: "#1B3A5C" }}>
-                  Wenn du danach mehr willst, rechne ich dir die Stunde innerhalb von 30 Tagen auf ein Paket an.
-                </p>
-              </div>
-              <div className="md:text-right md:min-w-[220px]">
-                <span className="text-4xl font-semibold">99€</span>
-                <p className="text-sm text-muted-foreground mt-1 mb-6">
-                  60 Minuten · im JohnReed Augsburg
-                </p>
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="w-full h-auto min-h-10 px-4 whitespace-normal text-center"
-                  onClick={openEinzelstundeAnfrage}
-                >
-                  Einzelstunde anfragen
-                  <ArrowRight className="ml-2 w-4 h-4" strokeWidth={1.5} />
-                </Button>
-                <p className="text-[11px] text-muted-foreground text-center mt-3 text-balance">
-                  Unverbindliche Anfrage. Bezahlung nach der Stunde.
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );
