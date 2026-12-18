@@ -21,7 +21,7 @@ const Impressum = () => {
 
         <section className="space-y-6 text-foreground leading-relaxed">
           <div>
-            <h2 className="text-lg font-semibold mb-2">Angaben gemäß § 5 TMG</h2>
+            <h2 className="text-lg font-semibold mb-2">Angaben gemäß § 5 DDG</h2>
             <p>Jakob Neumann</p>
             <p>Personal Training</p>
           </div>
@@ -39,14 +39,15 @@ const Impressum = () => {
           </div>
 
           <div>
-            <h2 className="text-lg font-semibold mb-2">Umsatzsteuer-ID</h2>
-            <p>103/254/81388</p>
-          </div>
-
-          <div>
-            <h2 className="text-lg font-semibold mb-2">Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
+            <h2 className="text-lg font-semibold mb-2">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
             <p>Jakob Neumann</p>
             <p>Anschrift wie oben</p>
+          </div>
+
+          <div id="instagram" className="scroll-mt-6">
+            <h2 className="text-lg font-semibold mb-2">Instagram und Datenschutz</h2>
+            <p>Dieses Impressum gilt auch für mein Profil bei Instagram.</p>
+            <p>Wie ich mit deinen Daten umgehe, auch auf Instagram, steht in der <a href="/datenschutz#instagram" className="underline">Datenschutzerklärung</a>.</p>
           </div>
         </section>
       </main>

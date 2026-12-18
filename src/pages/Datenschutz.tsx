@@ -21,7 +21,7 @@ const Datenschutz = () => {
       <main className="container py-16 max-w-2xl">
         <h1 className="text-3xl font-bold mb-4">Datenschutzerklärung</h1>
         <p className="text-sm text-muted-foreground mb-10">
-          Website jakob-neumann.net · Stand: 13. Dezember 2026 · Version 6
+          Website jakob-neumann.net · Stand: 16. Dezember 2026 · Version 7
         </p>
 
         <section className="space-y-10 text-foreground leading-relaxed">
@@ -29,7 +29,7 @@ const Datenschutz = () => {
           <div>
             <h2 className="text-lg font-semibold mb-2">1. Allgemeine Hinweise</h2>
             <p>Der Schutz deiner persönlichen Daten ist mir wichtig. Ich behandle deine personenbezogenen Daten vertraulich und entsprechend der gesetzlichen Datenschutzvorschriften, insbesondere der Datenschutz-Grundverordnung (DSGVO) und des Bundesdatenschutzgesetzes (BDSG). Diese Datenschutzerklärung informiert dich darüber, welche Daten beim Besuch dieser Website erhoben werden und wofür sie verwendet werden.</p>
-            <p className="mt-2">Diese Erklärung gilt für die Marketing-Website <strong>jakob-neumann.net</strong>. Für die separate Trainings- und Buchungs-App „Coach Hub" (erreichbar unter <strong>buchung.jakob-neumann.net</strong>) gilt eine <strong>eigene Datenschutzerklärung</strong>, die dort abrufbar ist.</p>
+            <p className="mt-2">Diese Erklärung gilt für die Marketing-Website <strong>jakob-neumann.net</strong>. Für die separate Trainings- und Buchungs-App „Coach Hub" (erreichbar unter <strong>buchung.jakob-neumann.net</strong>) gilt eine <strong>eigene Datenschutzerklärung</strong>, die dort abrufbar ist. Diese Erklärung gilt außerdem für mein Profil bei Instagram (siehe Ziffer 4b).</p>
           </div>
 
           <div>
@@ -83,6 +83,16 @@ const Datenschutz = () => {
             <p className="mt-2">Dabei kann es zu einer Übermittlung von Daten in die USA an die WhatsApp LLC bzw. die Meta Platforms, Inc. kommen (siehe Ziffer 9). Die Nutzung von WhatsApp ist freiwillig. Du kannst mich jederzeit auch über das Kontaktformular, per E-Mail oder telefonisch erreichen.</p>
           </div>
 
+          <div id="instagram" className="scroll-mt-6">
+            <h2 className="text-lg font-semibold mb-2">4b. Mein Instagram-Profil</h2>
+            <p>Ich betreibe ein öffentliches Profil bei Instagram, um über mein Training zu informieren und mit Interessierten in Kontakt zu kommen. Instagram wird angeboten von der <strong>Meta Platforms Ireland Limited</strong> (Merrion Road, Dublin 4, D04 X2K5, Irland), im Folgenden „Meta“.</p>
+            <p className="mt-2">Wenn du mein Profil aufrufst oder damit interagierst, zum Beispiel ein Video ansiehst, etwas mit „Gefällt mir“ markierst, kommentierst oder mir folgst, verarbeitet Meta deine Daten in eigener Verantwortung, insbesondere deine IP-Adresse, Geräteinformationen, dein Nutzungsverhalten und, wenn du angemeldet bist, die Daten deines Instagram-Kontos. Auf diese Verarbeitung habe ich keinen Einfluss. Näheres erfährst du in der Datenschutzrichtlinie von Meta (<a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener noreferrer" className="underline">privacycenter.instagram.com/policy</a>).</p>
+            <p className="mt-2"><strong>Statistiken (Insights):</strong> Meta stellt mir zusammengefasste Statistiken zu meinem Profil bereit, zum Beispiel, wie oft ein Video angesehen wurde, sowie grobe Angaben zu Alter, Geschlecht und Wohnort der Zuschauenden. Daten einzelner Personen sehe ich dabei nicht. Für die Verarbeitung zu diesen Statistiken sind Meta und ich nach Art. 26 DSGVO gemeinsam verantwortlich. Die Einzelheiten regelt die Vereinbarung von Meta über die gemeinsame Verantwortlichkeit (<a href="https://www.facebook.com/legal/terms/page_controller_addendum" target="_blank" rel="noopener noreferrer" className="underline">Seiten-Insights-Ergänzung</a>). Danach übernimmt Meta die Hauptverantwortung, insbesondere für die Information über diese Verarbeitung und die Erfüllung deiner Rechte. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt darin, zu erkennen, welche Inhalte für Interessierte nützlich sind. Ich schalte derzeit keine Anzeigen über Instagram.</p>
+            <p className="mt-2"><strong>Nachrichten und Kommentare:</strong> Wenn du mir über Instagram schreibst oder einen Beitrag kommentierst, verarbeite ich deinen Profilnamen, gegebenenfalls deinen Namen und den Inhalt, um dir zu antworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern deine Anfrage auf eine mögliche Zusammenarbeit oder Vertragsanbahnung abzielt, im Übrigen Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Kommunikation über den von dir gewählten Kanal). Kommentare sind öffentlich sichtbar. Bitte schick mir über Instagram keine Angaben zu deiner Gesundheit. Dafür gibt es im Erstgespräch einen geschützten Weg. Ich lösche den Nachrichtenverlauf in meinem Postfach, sobald deine Anfrage abschließend bearbeitet ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen, spätestens 6 Monate nach dem letzten Kontakt, sofern daraus keine Zusammenarbeit entsteht.</p>
+            <p className="mt-2"><strong>Deine Rechte:</strong> Du kannst deine Rechte (siehe Ziffer 14) sowohl mir als auch Meta gegenüber geltend machen. Bei Fragen zu den Statistiken wendest du dich am besten direkt an Meta, weil nur Meta Zugriff auf die einzelnen Daten hat. Anfragen, die bei mir eingehen, leite ich an Meta weiter. Für Meta ist die irische Datenschutzaufsicht (Data Protection Commission) zuständig.</p>
+            <p className="mt-2">Meta kann Daten in die USA an die Meta Platforms, Inc. übermitteln (siehe Ziffer 9). Die Nutzung von Instagram ist freiwillig. Du kannst mich jederzeit auch über das Kontaktformular, per E-Mail oder telefonisch erreichen.</p>
+          </div>
+
           <div>
             <h2 className="text-lg font-semibold mb-2">5. Veröffentlichung von Kundinnen- und Kunden-Stimmen (Testimonials)</h2>
             <p>Auf dieser Website veröffentliche ich vereinzelt Stimmen von Kundinnen und Kunden (Testimonials), um Interessierten einen Eindruck von der Zusammenarbeit zu geben und Trainingsergebnisse darzustellen. Dabei werden je nach Person folgende Daten veröffentlicht: Vorname, Alter, das Zitat beziehungsweise der Erfahrungsbericht sowie gegebenenfalls ein Foto.</p>
@@ -107,7 +117,7 @@ const Datenschutz = () => {
             <h2 className="text-lg font-semibold mb-2">8. Hosting und eingesetzte Dienstleister (Auftragsverarbeiter)</h2>
             <p>Zum Betrieb dieser Website setze ich folgende Dienstleister ein, mit denen jeweils ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO besteht:</p>
             <ul className="list-disc pl-6 mt-4 space-y-3">
-              <li><strong>Vercel Inc.</strong> (340 S Lemon Ave #4133, Walnut, CA 91789, USA) – Hosting und Auslieferung der Website sowie Entgegennahme der Kontaktformular-Daten über eine Serverfunktion in der Region Frankfurt am Main. Inhalte werden zur Beschleunigung über ein Content-Delivery-Netzwerk mit europäischen Edge-Standorten ausgeliefert; Vercel ist ein US-Unternehmen (siehe Ziffer 9).</li>
+              <li><strong>Vercel Inc.</strong> (440 N Barranca Ave #4133, Covina, CA 91723, USA) – Hosting und Auslieferung der Website sowie Entgegennahme der Kontaktformular-Daten über eine Serverfunktion in der Region Frankfurt am Main. Inhalte werden zur Beschleunigung über ein Content-Delivery-Netzwerk mit europäischen Edge-Standorten ausgeliefert; Vercel ist ein US-Unternehmen (siehe Ziffer 9).</li>
               <li><strong>Supabase</strong> (Supabase Pte. Ltd., 65 Chulia Street #38-02/03, OCBC Centre, Singapur 049513) – Datenbank für die Speicherung von Kontaktformular-Anfragen. Die Daten werden in der EU-Region eu-central-1 (Frankfurt am Main) gehostet. Die Anfragen liegen in einer eigenen, gesondert geschützten Tabelle des Datenbank-Projekts, das ich auch für die App „Coach Hub" nutze.</li>
               <li><strong>Resend (Plus Five Five, Inc.)</strong> – Versand der Kontaktformular-Benachrichtigungen per E-Mail (transaktionaler E-Mail-Dienst, USA; siehe Ziffer 9).</li>
               <li><strong>Cloudflare, Inc.</strong> (101 Townsend Street, San Francisco, CA 94107, USA) – Domain-Name-System (DNS) und E-Mail-Routing. Cloudflare betreibt die Nameserver der Domain (Auflösung von jakob-neumann.net zu IP-Adressen) und empfängt eingehende E-Mails an Adressen der Domain, die anschließend an mein E-Mail-Postfach weitergeleitet werden. Dabei verarbeitet Cloudflare insbesondere die IP-Adresse der anfragenden Person sowie bei eingehenden E-Mails Absenderadressen, Header und Inhalte temporär. Cloudflare ist ein US-Unternehmen (siehe Ziffer 9).</li>
@@ -116,7 +126,7 @@ const Datenschutz = () => {
 
           <div>
             <h2 className="text-lg font-semibold mb-2">9. Datenübermittlung in Drittländer (USA)</h2>
-            <p>Bei der Nutzung von Vercel (Hosting), Resend (E-Mail-Versand) und Cloudflare (DNS und E-Mail-Routing) sowie, wenn du mich per WhatsApp kontaktierst, von WhatsApp (siehe Ziffer 4a) kann es zu einer Verarbeitung personenbezogener Daten in den USA kommen.</p>
+            <p>Bei der Nutzung von Vercel (Hosting), Resend (E-Mail-Versand) und Cloudflare (DNS und E-Mail-Routing) sowie, wenn du mich per WhatsApp kontaktierst, von WhatsApp (siehe Ziffer 4a) und bei meinem Instagram-Profil von Meta (siehe Ziffer 4b) kann es zu einer Verarbeitung personenbezogener Daten in den USA kommen.</p>
             <p className="mt-2">Für die USA besteht seit dem 10. Juli 2023 ein Angemessenheitsbeschluss der Europäischen Kommission auf Grundlage des EU-US Data Privacy Framework (DPF). Vercel, Resend und Cloudflare sowie WhatsApp LLC und Meta Platforms, Inc. sind unter dem EU-US Data Privacy Framework zertifiziert. Die Übermittlung erfolgt daher auf Grundlage von Art. 45 Abs. 1 DSGVO in Verbindung mit dem Angemessenheitsbeschluss; ein angemessenes Datenschutzniveau gilt damit als gewährleistet.</p>
           </div>
 
