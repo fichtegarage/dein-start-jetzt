@@ -8,6 +8,7 @@ const certificateMap: Record<string, string> = {
   "Personal-Trainer-Lizenz": "/certificates/personal-trainer-lizenz.pdf",
   "Functional-Trainer-Lizenz": "/certificates/functional-trainer-lizenz.pdf",
   "Rückenkursleiter-Lizenz": "/certificates/rueckenkursleiter-lizenz.pdf",
+  "Ernährungsberater B-Lizenz": "/certificates/ernaehrungsberater-b-lizenz.pdf",
 };
 
 const AboutMe = () => {
@@ -19,6 +20,7 @@ const AboutMe = () => {
     "Personal-Trainer-Lizenz",
     "Functional-Trainer-Lizenz",
     "Rückenkursleiter-Lizenz",
+    "Ernährungsberater B-Lizenz",
     "20+ Jahre aktiver Sportler",
   ];
 

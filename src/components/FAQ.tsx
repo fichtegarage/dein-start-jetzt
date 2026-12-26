@@ -59,7 +59,7 @@ const faqCategories = [
         // Bei Freischaltung des Schwerpunkts Ernährung (Schwerpunkte.tsx) diese Antwort anpassen.
         id: "erwartung-diaet",
         q: "Muss ich gleichzeitig eine Diät machen?",
-        a: "Nein. Ernährungsberatung ist nicht Teil meiner Pakete - dafür gibt es Spezialisten. Ich fokussiere mich auf das, was ich am besten kann: dich bei deinem Training zu begleiten.",
+        a: "Nein. Im Mittelpunkt steht dein Training. Eine Ernährungsberatung ist derzeit nicht Teil meiner Pakete.",
       },
       {
         id: "erwartung-verpasst",
@@ -109,7 +109,7 @@ const faqCategories = [
       {
         id: "jakob-neu",
         q: "Du bist neu als Personal Trainer – warum sollte ich gerade dir vertrauen?",
-        a: "Das ist eine faire Frage. Ich fange als Personal Trainer neu an – und das sage ich offen. Was ich mitbringe: 20 Jahre eigene Trainingserfahrung mit allen Hochs und Tiefs, Erfahrung als Coach für Gruppensportkurse und eine fundierte Ausbildung (Trainer B-Lizenz, Personal-Trainer-Lizenz, Functional-Trainer-Lizenz, Rückenkursleiter-Lizenz). Weil ich noch am Anfang stehe, bekommst du etwas, was nicht alle etablierten Trainer bieten: volle Aufmerksamkeit, maximales Engagement und faire Einstiegspreise.",
+        a: "Das ist eine faire Frage. Ich fange als Personal Trainer neu an – und das sage ich offen. Was ich mitbringe: 20 Jahre eigene Trainingserfahrung mit allen Hochs und Tiefs, Erfahrung als Coach für Gruppensportkurse und eine fundierte Ausbildung (Trainer B-Lizenz, Personal-Trainer-Lizenz, Functional-Trainer-Lizenz, Rückenkursleiter-Lizenz, Ernährungsberater B-Lizenz). Weil ich noch am Anfang stehe, bekommst du etwas, was nicht alle etablierten Trainer bieten: volle Aufmerksamkeit, maximales Engagement und faire Einstiegspreise.",
       },
       {
         id: "jakob-unterschied",
